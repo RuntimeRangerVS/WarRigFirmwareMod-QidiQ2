@@ -5,8 +5,8 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.37-ff9a3c">
-  <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.5-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.40-ff9a3c">
+  <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.5.3-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
   <a href="https://buymeacoffee.com/warrigdev"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20WarRig-ffdd00?logo=buymeacoffee&logoColor=black"></a>
@@ -18,7 +18,7 @@
 
 ## Contents
 
-[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1337) · [The pages](#the-pages) ·
+[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1340) · [The pages](#the-pages) ·
 [Install](#install) · [WarRig Control](#warrig-control) · [Compatibility](#compatibility) ·
 [Pros and cons](#pros-and-cons) · [Safety](#safety) · [Ecosystem](#the-warrig-ecosystem) · [FAQ](#faq) ·
 [License](#license)
@@ -40,56 +40,44 @@ button puts the printer back to stock.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.3.37
+## What's new in V1.3.40
 
-Everything since V1.3.22.
+Everything since V1.3.37.
 
-**Filament and box**
-
-| | |
-|---|---|
-| **Load and unload finish properly** | The screen waits until the printer says the load or unload is done. Before, it could say *Finished* while the nozzle was still heating, and a second tap loaded the same slot twice. Load, Unload and Eject are locked while one is running. |
-| **Already loaded** | Asking for the slot that is already in the head does nothing and says so, instead of cutting, winding back and loading it again. |
-| **Spool weight counts every print** | Each print is taken off its spool from the printer's own print history – also a print cut short by a power cut, a Klipper stop or a screen restart. A finished print takes the slicer's grams, a stopped one the share of filament that really went through. It comes off the slot the print really ran from, and Edit slot shows *Last print took … g*. |
-| **Box humidity sensor** | When the box's humidity sensor does not answer, that reading is skipped instead of stopping the whole printer. After three misses in a row the box heater is switched off; the screen says when the sensor answers again. |
-| **Box tag reading at start-up** | When the box reads its spool tags before it is ready, the read waits and tries again 5 s later instead of stopping Klipper. |
-| **Ejected slot** | A slot you eject shows empty – no colour, material or weight – until a new spool goes in. |
-| **Older box firmware** | Slot colours from box firmware 01.01.02 no longer stop Klipper. |
-
-**Calibration**
+**Board firmware (toolhead accelerometer fix)**
 
 | | |
 |---|---|
-| **Phase correction** | Measures the small wobble of the X and Y motors at each speed and cancels it: smoother, quieter moves. You see the result for each motor and choose *Keep* or *Close*. Off until you keep a result. |
-| **Homing** | Finds how sensitive X/Y homing should be: every level is tested a few times, the ones that stop at the frame every time are marked green and the middle one is offered. Stock until you keep a result, and *Put back stock* undoes it. |
-| **Input shaper** | A gentle sweep measures X and Y and picks the best shaper; you see the result and choose *Keep* or *Close*. The accelerometer is checked first. |
-| **Tuning tab** | All eleven tuning tools on one page without scrolling, four across: motion first, then heat and filament. |
-
-**Board firmware**
-
-| | |
-|---|---|
-| **Toolhead accelerometer fix** | The toolhead's accelerometer reports far fewer readings than it should, which spoils input shaper results. *Board firmware* checks it and, if you choose, puts a small fix on the toolhead board. The stock firmware is read off first and kept on the printer and on your PC, the write is read back and checked, and *Put back stock* undoes it. On the touchscreen (Settings > Updates > Board firmware) and in WarRig Control's new *Firmware* tab. |
+| **Much faster** | The toolhead is now read in large blocks instead of one small piece at a time, so the fix takes a few minutes instead of 20 or more. If a block read gives a wrong answer it falls back to the slow, careful read by itself. |
+| **Progress you can see** | The touchscreen and WarRig Control show how far the fix has got, as a percentage for each step. |
+| **Safer checks** | Before anything is called a problem, the toolhead is read again slowly to make sure the reading was right. |
+| **No more stuck screen** | If the fix never really started, or stops answering, the screen says so instead of staying on *Fixing the toolhead*. A leftover "busy" mark from an earlier run no longer blocks it. |
+| **Shows the real state** | Settings > Updates now shows what is really on the toolhead – *Fixed* or *Stock* – and changes as soon as you fix it or put stock back. |
+| **Updates carry the fix** | The touchscreen update file now includes the board firmware files, so the fix works after updating that way too. |
+| **Clear messages** | When the fix is refused (printing, heaters on, wrong firmware), the reason is shown and written to the log. Input shaper and phase correction tell you where to find the fix when the toolhead is slow. |
 
 **Screen**
 
 | | |
 |---|---|
-| **Wi-Fi mark** | The signal strength at the right of the top bar on every page, with a red slash when Wi-Fi is not connected. Tap it for Network. Messages in the bar keep clear of it. |
-| **Cleaner tiles** | No more tag lines under the tile names in the Toolbox and on Home. Tile names are bigger and can use two lines. *Last: today* still shows once a tool has run. |
-| **Coloured icons** | Icons are coloured by what they are about – heat, air, motion, filament, tools, print, system – and the names match the icons. |
-| **Text in every language** | Every page checked in all 12 languages; text that was cut off is shortened or given more room. |
-| **No flicker on Tuning** | The Tuning page no longer redraws two or three times as its values come in. |
-| **Long names** | Long file names, folder paths and Wi-Fi names are no longer cut short (a long name could stop a print, a queued print or a Wi-Fi connection). |
-| **Heating inside a job** | Clean nozzle, bed mesh, full calibration, bed screws and the extruder test no longer show *Finished* while the nozzle or bed is still heating. |
+| **New Tuning cards** | Each card shows its icon, a *Stock* (grey) or *Custom* (orange) badge for what is in use, and when it last ran (*Last: today*, *Never run*). Names fit the cards in every language, never broken in the middle of a word. |
+| **Wi-Fi bars** | The Wi-Fi mark now shows the real signal strength on every printer, including ones whose Wi-Fi reports a percentage. |
+| **Big file lists** | The Files page now opens when there are a lot of files on the printer (it could stay empty before). The newest files are shown first. |
 
-**WarRig Control 2.5**
+**New: Fluidd box panel (beta)**
 
 | | |
 |---|---|
-| **Firmware tab** | The printer's boards – toolhead, main board and box – with their firmware versions and what can be fixed on them. New board fixes will appear here as cards. |
-| **Simpler Tools and Help** | Board fixes moved from Tools to the Firmware tab; Help keeps the guide and About. |
-| **Diagnostic log** | Shows each crash once with the one before it, and says whether password-free login is set up properly. |
+| **Fluidd box panel** | Toolbox > Tweaks > *Fluidd box panel* fixes the filament box panel in Fluidd (the printer's web page), using Jonathall's [qidi-q2-fluidd-box-fix](https://github.com/Jonathall/qidi-q2-fluidd-box-fix). Off by default. It only patches the exact stock Fluidd file, checks the result, and keeps the stock files – *Back to stock* puts them back, and removing WarRig does too. |
+
+**WarRig Control 2.5.3**
+
+| | |
+|---|---|
+| **Progress bar and live stats** | A progress bar with the step, percentage and time taken for long jobs, and a time on every line of the log. |
+| **Fluidd card** | The Firmware tab has a Fluidd card: *Check*, *Switch on* and *Back to stock*. |
+
+<p align="center"><img src="docs/images/screens2/13_tuning.png" width="49%"> <img src="docs/images/screens2/34_tweaks.png" width="49%"></p>
 
 ---
 
@@ -150,7 +138,7 @@ by hand once the nozzle is hot. Temperatures have a live graph and material pres
 | **Tools** | Clean nozzle, cut filament, park head, self test, cold pull, home all, lower bed, motors off |
 | **Levelling** | Full calibration (Z tilt, bed mesh and resonance in one go – pick the parts), Z tilt, bed mesh, Z offset per plate, bed screws |
 | **Tuning** | Input shaper, phase correction, homing, skew, PID nozzle, PID bed, pressure advance, flow rate, extruder, firmware retraction, tuning tower |
-| **Tweaks** | Small system log, Wi-Fi always awake, Klipper priority, maker's cloud link off, safe saving, board fan |
+| **Tweaks** | Small system log, Wi-Fi always awake, Klipper priority, maker's cloud link off, safe saving, Fluidd box panel (beta), board fan |
 | **Care** | Maintenance schedule with reminders – shafts, lead screws, desiccant, PTFE tubes, fans – and your own items |
 
 Tools that could hurt a running print are dimmed with a lock while printing; tapping one says why.
@@ -231,8 +219,8 @@ The fan never stops. *Stock* puts the original setting back exactly.
 <img src="docs/images/screens2/20_updates.png" width="49%"> <img src="docs/images/screens2/21_board_firmware.png" width="49%">
 
 *Board firmware* shows the toolhead board's firmware, how many accelerometer readings it gives a second and whether a
-stock copy is kept. *Fix* takes about 3 minutes: the screen stays on and shows each step – do not switch the printer
-off until it says *Done*. It only runs with the printer idle and the heaters off, and only on the toolhead
+stock copy is kept. *Fix* takes a few minutes: the screen stays on and shows each step with how far it has got – do
+not switch the printer off until it says *Done*. It only runs with the printer idle and the heaters off, and only on the toolhead
 firmware it was made for.
 
 <img src="docs/images/screens2/22_board_firmware_done.png" width="49%"> <img src="docs/images/screens2/23_backups.png" width="49%">
@@ -257,7 +245,7 @@ wrong (versions, settings and the last errors, no passwords), on the printer and
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.37.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.40.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRig-Firmware-QidiQ2-/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`, in the zip).
@@ -296,7 +284,7 @@ on one printer or many.
 | **Reports** | Report, full test and the printer's logs, with every saved file listed by printer. |
 | **Help** | What a printer message means and what to do, the step-by-step install guide and About. |
 | **Tools** | Clear the screen PIN, change the printer password, clean up old files, open your WarRig folder. |
-| **Firmware** | The toolhead, main board and box with their firmware, and the toolhead accelerometer fix with *Check*, *Fix*, *Put back stock* and the folder of saved copies. |
+| **Firmware** | The toolhead, main board and box with their firmware, the toolhead accelerometer fix with *Check*, *Fix*, *Put back stock* and the folder of saved copies, and the Fluidd box panel fix (beta). Long jobs show a progress bar. |
 | **Package** (top right) | New builds from GitHub (looked up at the start and every hour) or from a zip you were sent; install, the 3-minute try, remove. |
 
 Everything that changes the printer asks first and only runs while the printer is idle.
@@ -459,6 +447,7 @@ No. Update checks, Tailscale and ntfy are optional.
 [Noto Sans](https://fonts.google.com/noto) (SIL OFL) for Russian, Chinese, Japanese and Korean,
 [Klipper](https://www.klipper3d.org) and [Moonraker](https://github.com/Arksine/moonraker) already on the printer,
 phase correction based on [klipper-phase-correction](https://github.com/tetsu97/klipper-phase-correction),
+the Fluidd box panel fix by Jonathall ([qidi-q2-fluidd-box-fix](https://github.com/Jonathall/qidi-q2-fluidd-box-fix)),
 and optional [Tailscale](https://tailscale.com) and [ntfy](https://ntfy.sh). See the
 [third-party notices](THIRD_PARTY_NOTICES.md).
 
