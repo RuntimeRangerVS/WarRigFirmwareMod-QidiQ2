@@ -69,3 +69,12 @@ These are used by WarRig but are not part of it, and are not covered by its lice
 - Klipper and Moonraker (GPL-3.0) are already on the printer. WarRig talks to them and does not ship them.
 - Tailscale is downloaded from Tailscale by the PC tool only when you set up remote access, under Tailscale's own terms.
 - ntfy is a separate app and service you choose to use for phone alerts, under its own terms.
+
+## Fluidd box panel fix
+
+`fluidd/` holds the QIDI Q2 Fluidd Box panel fix by Jonathall
+([qidi-q2-fluidd-box-fix](https://github.com/Jonathall/qidi-q2-fluidd-box-fix), V1.1.1, GPL-3.0, licence in
+`fluidd/LICENSE`): its two patchers (for the Fluidd page file of firmware 01.01.03.01-.03 and of 01.01.03.04) and its
+filament table, unchanged. Toolbox > Tweaks > Fluidd box panel runs the patcher only on the exact stock Fluidd file
+(checked by SHA-256), checks the result against the project's published patched file, and keeps the stock files to
+put back. Fluidd itself (GPL-3.0) is already on the printer.
