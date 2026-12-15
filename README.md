@@ -5,8 +5,8 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.40-ff9a3c">
-  <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.5.3-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.56-ff9a3c">
+  <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.6.0-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
   <a href="https://buymeacoffee.com/warrigdev"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20WarRig-ffdd00?logo=buymeacoffee&logoColor=black"></a>
@@ -18,7 +18,7 @@
 
 ## Contents
 
-[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1340) · [The pages](#the-pages) ·
+[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1356) · [The pages](#the-pages) ·
 [Install](#install) · [WarRig Control](#warrig-control) · [Compatibility](#compatibility) ·
 [Pros and cons](#pros-and-cons) · [Safety](#safety) · [Ecosystem](#the-warrig-ecosystem) · [FAQ](#faq) ·
 [License](#license)
@@ -40,44 +40,80 @@ button puts the printer back to stock.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.3.40
+## What's new in V1.3.56
 
-Everything since V1.3.37.
+Everything since V1.3.40. Install the whole update (screen and print macros together), check the chute and the
+wiper are clear, and watch the first print.
 
-**Board firmware (toolhead accelerometer fix)**
+**Synced with the slicer**
 
 | | |
 |---|---|
-| **Much faster** | The toolhead is now read in large blocks instead of one small piece at a time, so the fix takes a few minutes instead of 20 or more. If a block read gives a wrong answer it falls back to the slow, careful read by itself. |
-| **Progress you can see** | The touchscreen and WarRig Control show how far the fix has got, as a percentage for each step. |
-| **Safer checks** | Before anything is called a problem, the toolhead is read again slowly to make sure the reading was right. |
-| **No more stuck screen** | If the fix never really started, or stops answering, the screen says so instead of staying on *Fixing the toolhead*. A leftover "busy" mark from an earlier run no longer blocks it. |
-| **Shows the real state** | Settings > Updates now shows what is really on the toolhead – *Fixed* or *Stock* – and changes as soon as you fix it or put stock back. |
-| **Updates carry the fix** | The touchscreen update file now includes the board firmware files, so the fix works after updating that way too. |
-| **Clear messages** | When the fix is refused (printing, heaters on, wrong firmware), the reason is shown and written to the log. Input shaper and phase correction tell you where to find the fix when the toolhead is slow. |
+| **Build plate from the slicer** | Every print uses the plate it was sliced for – also from QIDI Studio and OrcaSlicer profiles that do not send it, because the printer reads it from the print file when it is opened. A plate picked on the Start print page is for that print only. |
+| **Nozzle from the slicer** | The nozzle size in Settings > Printer is set from each print file, without a question; the top bar says when it changes. |
+| **Slots from the slicer** | The slots you pick in OrcaSlicer or QIDI Studio are the slots the box prints from. *Slicer slots* (Box options) switches between *As picked* and a fixed slot. |
+| **Right filament check** | The check before a print only looks at the filaments the file really uses (from its own grams per filament), so an unused filament in the project no longer gives a warning. Prints started from the slicer or Fluidd are checked once their start is over. |
+| **Right material on Files** | A file shows the material it prints with – a project with PETG as filament 1 that prints only in PLA shows PLA, and a print with two materials shows both (PLA/ABS). |
+| **Spool weight on multicolour prints** | The grams of each colour come off the slot it printed from, also for OrcaSlicer files that keep the grams at the end of the file. |
 
 **Screen**
 
 | | |
 |---|---|
-| **New Tuning cards** | Each card shows its icon, a *Stock* (grey) or *Custom* (orange) badge for what is in use, and when it last ran (*Last: today*, *Never run*). Names fit the cards in every language, never broken in the middle of a word. |
-| **Wi-Fi bars** | The Wi-Fi mark now shows the real signal strength on every printer, including ones whose Wi-Fi reports a percentage. |
-| **Big file lists** | The Files page now opens when there are a lot of files on the printer (it could stay empty before). The newest files are shown first. |
+| **Top bar instead of pop-ups** | A running job (bed mesh, PID, saving logs …) is one line in the top bar with its step and time; tap it for the steps and Abort. A job that finishes fine says *Done* there and goes by itself – the job screen only opens when a job stops or fails. Messages show in the same place, one at a time, so nothing lands on top of anything else. Questions that need an answer (Stop, installs, deleting) still ask. |
+| **Toolbox as six cards** | Print, Tools, Levelling, Tuning, Tweaks and Care, each with its own page. The print options moved from Settings to Toolbox > Print. |
+| **New Files page** | Printer and USB tabs, newest first or A–Z (remembered), search, the last print on top with *Print again*, and a panel for the picked file with its time, filament, layers and a slot check. A file the spool is too low for is marked in amber. |
+| **Print summary** | When a print ends, Home shows its time against the estimate, the filament used and what the spool has left. |
+| **Fluidd and phone app pictures** | The printer's file service tells Fluidd where a file's picture is but never saves it there – the stock screen did that. WarRig now saves the picture as soon as a file arrives (also *upload and print*), where Fluidd, Mobileraker and Home Assistant look for it, and fills in missing ones at start-up. |
+| **System page** | Restart Klipper, restart Moonraker, logs and power as four big buttons, the printer's CPU, RAM, storage, CPU temperature and time since start, and a *Printer status* row that opens Care > Health. |
+| **Care > Health** | What happened over the last 7 days – prints, Klipper stops, fan warnings, board temperature, storage, box and printer codes – with *Reset* to start it fresh. |
+| **After an update** | One line in the top bar, once; tap it to see what is new. |
+| **Text that fits** | Text keeps its size – no more growing, shrinking or flashing. Text that does not fit goes onto a second line and its card grows. |
+| **Edit slot** | Three tabs – Material, Colour, Spool. A weight you type shows at once and is sent to Spoolman for a linked slot. Spoolman rows only show when a Spoolman server is found. |
+| **More than one box** | Each box shows its own temperature and humidity and has its own drying timer. Stop heat switches a box off with one press. |
+| **Icon colour** | Display & sound: icons in the theme colour (default), coloured by topic, or white. |
+| **Care hours** | Maintenance reminders count print hours, not days. |
+| **New start screen** | A cleaner boot screen with a thin progress bar and one status line. |
 
-**New: Fluidd box panel (beta)**
+**Printing**
 
 | | |
 |---|---|
-| **Fluidd box panel** | Toolbox > Tweaks > *Fluidd box panel* fixes the filament box panel in Fluidd (the printer's web page), using Jonathall's [qidi-q2-fluidd-box-fix](https://github.com/Jonathall/qidi-q2-fluidd-box-fix). Off by default. It only patches the exact stock Fluidd file, checks the result, and keeps the stock files – *Back to stock* puts them back, and removing WarRig does too. |
+| **"Fan problem" (QDE_002_001) fixed** | The printer's own fan check added up the short part-fan bursts of every colour change over a print and then said the fan had failed. Its count now starts again whenever the fan switches off. A fan that really does not turn is still reported. |
+| **Filament & movement** | Toolbox > Tweaks: *Faster purge*, *Short purge wait*, *Purge by colour*, *Skip extra Z lift* and *Park at chute when idle*, with *All off (stock)*. All off by default. |
+| **Faster print start** | Quick and Fastest heat the bed and nozzle earlier. Smart mesh probes the whole bed if any object outline is missing. |
+| **Anti-ooze start** | Optional (off by default): the head waits high while the nozzle heats, then on the prime line for the last few degrees. |
+| **Pause at layer** | Set on the Start print page: the print pauses at the layers you pick. |
+| **After print** | Clean air (chamber and side fans for a few minutes), Auto power off through a Shelly or Tasmota smart plug, and a *Part ready* phone alert. |
+| **Box heater at print start** | If a box is drying when a print starts, the screen asks whether to keep drying during the print. |
+| **External spool** | The load keeps the nozzle hot, purges at full temperature, wipes the nozzle and drops the purge down the chute. After an unload the spool shows empty. M603 unloads the toolhead only. |
+| **Parking** | The head lifts 10 mm before moving sideways after a cancel or a finished print; a cancelled print parks front right like stock. |
+| **Purge per material** | A purge amount for each material. |
 
-**WarRig Control 2.5.3**
+**Network and system**
 
 | | |
 |---|---|
-| **Progress bar and live stats** | A progress bar with the step, percentage and time taken for long jobs, and a time on every line of the log. |
-| **Fluidd card** | The Firmware tab has a Fluidd card: *Check*, *Switch on* and *Back to stock*. |
+| **LAN only** | Settings > Network: switches the printer's own cloud connection off or on. The WarRig app and Tailscale keep working. Replaces *Maker's cloud link off* in Tweaks (moved over by itself). The System page shows *Cloud sign-in refused* when the maker's cloud turns the printer down. |
+| **Logs without secrets** | The logs zip says what goes in and what is left out; passwords, keys and logins are taken out of every file, and the last five prints are added. |
+| **Toolhead accelerometer fix** | Checked against every Q2 firmware from 01.01.02.01 to 01.01.03.04 – all of them carry the same toolhead firmware (02.02.01.08), so the fix works on all of them. On older firmware the screen says to update the printer firmware first. When the fix does not start, the screen says why. |
+| **Fluidd box panel** | Now also tries on firmware it was not made for, with the fix's own steps; the page file is only changed when every step fits, and the stock file is kept. |
+| **Older firmware** | Box slots on 01.01.02 and 01.01.03.02 (which keep the filament as a number) show the right material. |
 
-<p align="center"><img src="docs/images/screens2/13_tuning.png" width="49%"> <img src="docs/images/screens2/34_tweaks.png" width="49%"></p>
+**WarRig Control 2.6**
+
+| | |
+|---|---|
+| **Control Centre** | Log review, cloud and LAN state and a camera picture for each printer. |
+| **Colour themes** | Pick the program's colours. |
+| **Update check** | Compares the build too, so a newer build of the same version is offered. |
+
+**Removed:** the setup wizard (the first start asks for the language only), Print assist, the print queue, the
+tuning tower, firmware retraction, skew correction (saved skew settings are cleared on install) and the orange
+stripe under page titles. Print watch (camera failure detection) is on the screen but locked for now.
+
+<p align="center"><img src="docs/images/screens2/09_toolbox_tools.png" width="49%"> <img src="docs/images/screens2/32_files.png" width="49%"></p>
+<p align="center"><img src="docs/images/screens2/31_print_done.png" width="49%"> <img src="docs/images/screens2/35_system.png" width="49%"></p>
 
 ---
 
@@ -89,18 +125,21 @@ Everything since V1.3.37.
 
 **While printing:** the file, progress, layer, time left and finish time, flow and pressure advance, nozzle, bed,
 chamber and Z offset – each one tap away – and Stop, Pause, Skip object, Speed and Fans.
-**When idle:** Print files, nozzle, bed and chamber, what is loaded, Z offset, the light, Preheat and Cool down.
-The top bar shows what the printer is doing (heating, filament swap, bed cooling, heat soak, offline) instead of
-pop-ups, and the Wi-Fi signal at the right.
+**When idle:** nozzle, bed and chamber, what is loaded, Z offset, the light, Preheat and Cool down – and after a
+print, its summary (time against the estimate, filament used, what the spool has left) with *Print again*.
+The top bar shows what the printer is doing (heating, filament swap, bed cooling, heat soak, offline, a running
+job) instead of pop-ups, one thing at a time, and the Wi-Fi signal at the right.
 
 ### Files, history and print start
 
 <img src="docs/images/screens2/32_files.png" width="49%"> <img src="docs/images/screens2/27_history.png" width="49%">
 
-Files with a 3D layer preview, a print queue and history with totals and *Print again*. At the start of a print you
-pick the plate, which box slot or the external spool each colour comes from, and options for this print only. If
-a spool won't last the print, the screen says so first. A file sliced for another nozzle size asks before it
-prints. Power-loss resume picks up where the print stopped.
+Printer and USB files, newest first or A–Z, search, and the last print on top with *Print again*. Each row shows
+the material it prints with, and turns amber when the spool is too low. The picked file shows its picture (or a
+3D layer preview), time, filament, layers and which slots it will print from. History has totals and *Print
+again*. At the start of a print the plate, nozzle and slots come from the slicer; you can still change the plate
+or a slot for this print only, set *Pause at layer* and options for this print. Power-loss resume picks up where
+the print stopped.
 
 <img src="docs/images/screens2/31_print_done.png" width="49%"> <img src="docs/images/screens2/26_job_running.png" width="49%">
 
@@ -133,13 +172,14 @@ by hand once the nozzle is hot. Temperatures have a live graph and material pres
 
 <img src="docs/images/screens2/09_toolbox_tools.png" width="49%"> <img src="docs/images/screens2/10_levelling.png" width="49%">
 
-| Tab | What is in it |
+| Card | What is in it |
 |---|---|
+| **Print** | The print options – before, during and after a print (see below) |
 | **Tools** | Clean nozzle, cut filament, park head, self test, cold pull, home all, lower bed, motors off |
 | **Levelling** | Full calibration (Z tilt, bed mesh and resonance in one go – pick the parts), Z tilt, bed mesh, Z offset per plate, bed screws |
-| **Tuning** | Input shaper, phase correction, homing, skew, PID nozzle, PID bed, pressure advance, flow rate, extruder, firmware retraction, tuning tower |
-| **Tweaks** | Small system log, Wi-Fi always awake, Klipper priority, maker's cloud link off, safe saving, Fluidd box panel (beta), board fan |
-| **Care** | Maintenance schedule with reminders – shafts, lead screws, desiccant, PTFE tubes, fans – and your own items |
+| **Tuning** | Input shaper, phase correction, homing, PID nozzle, PID bed, pressure advance, flow rate, extruder, chamber Z |
+| **Tweaks** | *Printer*: small system log, Wi-Fi always awake, Klipper priority, safe saving, Fluidd box panel (beta), board fan. *Filament & movement*: faster purge, short purge wait, purge by colour, skip extra Z lift, park at chute when idle |
+| **Care** | Maintenance schedule with reminders counted in print hours – shafts, lead screws, desiccant, PTFE tubes, fans – and your own items; *Health* for the last 7 days |
 
 Tools that could hurt a running print are dimmed with a lock while printing; tapping one says why.
 
@@ -163,8 +203,8 @@ paper test.
   Off until you keep a result.
 - **Homing:** every sensitivity level tested – red stops early, green stops at the frame, grey stops late – with the
   middle green level offered for each motor.
-- **Skew, PID, pressure advance, flow rate, extruder, firmware retraction and tuning tower** each have their own
-  guided page, and their saved values show on the tiles.
+- **PID, pressure advance, flow rate, extruder and chamber Z** each have their own guided page, and their saved
+  values show on the cards.
 
 #### Board fan
 
@@ -180,7 +220,7 @@ slows down. With a level chosen in Toolbox > Tweaks:
 
 The fan never stops. *Stock* puts the original setting back exactly.
 
-### Print options
+### Print options (Toolbox > Print)
 
 <img src="docs/images/screens2/17_print_options.png" width="60%">
 
@@ -189,30 +229,30 @@ The fan never stops. *Stock* puts the original setting back exactly.
 | Before print | During print | After print |
 |---|---|---|
 | Bed mesh | Runout sensor | Light off after print |
-| Reuse bed mesh | Power-loss resume | |
-| Keep filament in head | Quiet mode | |
-| Z tilt | TPU speed | |
-| Faster print start | Firmware retraction | |
-| Faster probing moves | Skew correction | |
-| Preheat early | Timelapse | |
-| Heat soak | Chamber pre-heat | |
+| Reuse bed mesh | Power-loss resume | Clean air |
+| Keep filament in head | Quiet mode | Auto power off (smart plug) |
+| Z tilt | TPU speed | Part ready alert |
+| Faster print start | Timelapse | |
+| Faster probing moves | Chamber pre-heat | |
+| Preheat early | | |
+| Heat soak | | |
+| Anti-ooze start | | |
 | Polar cooler | | |
 
 ### Settings
 
-<img src="docs/images/screens2/18_settings.png" width="49%"> <img src="docs/images/screens2/19_display_sound.png" width="49%">
+<img src="docs/images/screens2/18_settings.png" width="49%"> <img src="docs/images/screens2/35_system.png" width="49%">
 <img src="docs/images/screens2/25_network.png" width="49%"> <img src="docs/images/screens2/28_printer.png" width="49%">
 
 | | |
 |---|---|
-| **Network** | Wi-Fi networks and password, network test, remote access and phone alerts with an access code |
-| **Display & sound** | Brightness, theme colour, screen sleep and sleep screen, screen lock PIN, night mode, touch check, printer sounds |
+| **Network** | Wi-Fi networks and password, network test, LAN only, remote access and phone alerts with an access code |
+| **Display & sound** | Brightness, theme colour, icon colour, screen sleep and sleep screen, screen lock PIN, night mode, touch check, printer sounds |
 | **Language** | 12 languages |
 | **Printer** | Name, nozzle size and type, time zone |
-| **Print options** | See above |
 | **Updates** | Check for updates, install, roll back, re-install the print macros, board firmware |
 | **Backups** | Settings backups on the printer and on a USB stick (with USB stick format) |
-| **System** | Status, live CPU / RAM / storage, logs and printer report, restart, power, reset |
+| **System** | Restart Klipper or Moonraker, logs and printer report, power, reset, live CPU / RAM / storage / CPU temperature, printer status |
 
 #### Updates and board firmware
 
@@ -245,8 +285,8 @@ wrong (versions, settings and the last errors, no passwords), on the printer and
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.40.zip** from the
-[Releases](https://github.com/RuntimeRangerVS/WarRig-Firmware-QidiQ2-/releases) page and unzip it.
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.56.zip** from the
+[Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`, in the zip).
 2. Add the printer with its IP address (the printer shows it under Settings > Network), or press *Find*. Keep the
@@ -285,7 +325,8 @@ on one printer or many.
 | **Help** | What a printer message means and what to do, the step-by-step install guide and About. |
 | **Tools** | Clear the screen PIN, change the printer password, clean up old files, open your WarRig folder. |
 | **Firmware** | The toolhead, main board and box with their firmware, the toolhead accelerometer fix with *Check*, *Fix*, *Put back stock* and the folder of saved copies, and the Fluidd box panel fix (beta). Long jobs show a progress bar. |
-| **Package** (top right) | New builds from GitHub (looked up at the start and every hour) or from a zip you were sent; install, the 3-minute try, remove. |
+| **Package** (top right) | New builds from GitHub (looked up at the start and every hour, the build compared too) or from a zip you were sent; install, the 3-minute try, remove. |
+| **Control Centre** | Log review, cloud and LAN state and a camera picture for each printer. |
 
 Everything that changes the printer asks first and only runs while the printer is idle.
 
@@ -303,7 +344,8 @@ Everything that changes the printer asks first and only runs while the printer i
 | 01.01.01.xx | not supported |
 
 The installer reads the firmware version first and fits the print macros to that firmware's box commands. The
-toolhead accelerometer fix only runs on toolhead firmware 02.02.01.08.
+toolhead accelerometer fix runs on toolhead firmware 02.02.01.08, which every stock firmware from 01.01.02.01 to
+01.01.03.04 puts on the toolhead.
 
 ---
 
@@ -316,7 +358,8 @@ toolhead accelerometer fix only runs on toolhead firmware 02.02.01.08.
 - A clearer touchscreen in 12 languages, with messages in the top bar instead of pop-ups.
 - Shorter print starts – every change is a switch that is off by default.
 - More calibration: input shaper with Keep or Close, phase correction, homing sensitivity, bed screws by probe,
-  skew, firmware retraction, tuning tower, mesh settings.
+  chamber Z, mesh settings.
+- Plate, nozzle and slots follow the slicer, and file pictures show in Fluidd and phone apps.
 - Better box handling: loads that finish properly, spool weight that counts every print, drying, and fixes for
   the box sensor and tag reading that stop the stock printer.
 - A quieter board fan with heat safety.
@@ -370,8 +413,8 @@ toolhead accelerometer fix only runs on toolhead firmware 02.02.01.08.
 <p align="center"><img src="docs/images/ecosystem.png" alt="WarRig ecosystem" width="100%"></p>
 
 The printer is the hub. Settings, the box and next-print options are shared through Moonraker's own database with
-[WarRig Companion](https://github.com/RuntimeRangerVS/WarRigCompanionApp) (Android),
-the [OrcaSlicer plugin](https://github.com/RuntimeRangerVS/WarRig-Orcaslicer-Plugin) and WarRig Control.
+[WarRig Companion](https://github.com/RuntimeRangerVS/WarRigCompanionApp-Android) (Android),
+the [OrcaSlicer plugin](https://github.com/RuntimeRangerVS/WarRigOrcaslicerPlugin) and WarRig Control.
 
 ---
 

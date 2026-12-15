@@ -40,7 +40,7 @@ The fonts may be used, changed and shipped with other software, but may not be s
 
 Shipped in `fonts/Barlow_Condensed/` next to WarRig Control, which uses it for its titles.
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow).
-Licence: SIL Open Font License 1.1. The full text is in `fonts/Barlow_Condensed/OFL.txt`.
+Licence: SIL Open Font License 1.1. The full text is in `fonts/Barlow_Condensed/OFL.txt` next to WarRig Control.
 The fonts may be used, changed and shipped with other software, but may not be sold on their own.
 
 ## Print macros based on the printer's stock configuration
@@ -55,20 +55,33 @@ applicable upstream terms for any portions taken from a different firmware revis
 
 ## Changes to Klipper on the printer
 
-`macros/kpatch.py` in the WarRig package makes two small changes to Klipper's own
+Since BUILD 58, `macros/kpatch.py` in the WarRig package makes two small changes to Klipper's own
 `klippy/extras/save_variables.py` and `klippy/configfile.py` on the printer (safe saved-variable writes and a light
 restart after SAVE_CONFIG). Klipper is licensed under the
 [GNU General Public License, version 3](https://github.com/Klipper3d/klipper/blob/master/COPYING); the changed lines
 in `kpatch.py` are under GPLv3 like the rest of WarRig. A copy of each original file is kept on the printer as
 `<file>.warrig_orig`, and removing WarRig puts the originals back.
 
-## Not shipped with WarRig
+## Toolhead accelerometer fix
 
-These are used by WarRig but are not part of it, and are not covered by its licence:
+`thr/scripts/flash_thr_firmware.py`, `thr/scripts/thr_bootloaders.py` and
+`thr/firmware/max4-thr-lis2dw-fifo-v1.json` are unchanged copies from
+[Qidi-Max-4-Optimized](https://github.com/thelegendtubaguy/Qidi-Max-4-Optimized) at commit
+`ffb302997910b0a02ac8a18b6e23274109d208f2`, licensed under GPLv3 (`thr/LICENSE`). They read, write and check the
+toolhead board's firmware. The fix itself is Klipper commit
+[6269dda](https://github.com/Klipper3d/klipper/commit/6269dda56bb7c08263153b18715d08e2d964bcab) (GPLv3), applied to
+the stock toolhead firmware read off the printer's own toolhead by `thr/thr_patch.py`; the Q2 procedure follows
+[qidi-q2-accelerometer-fix](https://github.com/rayaanatif/qidi-q2-accelerometer-fix) (GPLv3). No QIDI firmware is
+shipped with WarRig.
 
-- Klipper and Moonraker (GPL-3.0) are already on the printer. WarRig talks to them and does not ship them.
-- Tailscale is downloaded from Tailscale by the PC tool only when you set up remote access, under Tailscale's own terms.
-- ntfy is a separate app and service you choose to use for phone alerts, under its own terms.
+## Phase correction
+
+`klippy/warrig_phase_sk.c` is `phase_sk.c` from
+[klipper-phase-correction](https://github.com/tetsu97/klipper-phase-correction) by tetsu97 at commit `136ece2`,
+licensed under GPLv3, unchanged apart from its first lines. `klippy/warrig_phase.py` and `klippy/warrig_phase_cal.py`
+follow that project's method (step-timing correction and its accelerometer calibration), rewritten for the Q2's
+Klipper; they are under GPLv3 like the rest of WarRig. The install builds the C part on the printer against the
+printer's own Klipper.
 
 ## Fluidd box panel fix
 
@@ -77,4 +90,22 @@ These are used by WarRig but are not part of it, and are not covered by its lice
 `fluidd/LICENSE`): its two patchers (for the Fluidd page file of firmware 01.01.03.01-.03 and of 01.01.03.04) and its
 filament table, unchanged. Toolbox > Tweaks > Fluidd box panel runs the patcher only on the exact stock Fluidd file
 (checked by SHA-256), checks the result against the project's published patched file, and keeps the stock files to
-put back. Fluidd itself (GPL-3.0) is already on the printer.
+put back. On a Fluidd page file it does not know (another firmware), WarRig's `fluidd/wr_fluidd_any.py` runs the same
+patchers with their steps unchanged and only their exact-file check left out: the file is changed only when every step
+fits, and the stock file is kept with its SHA-256 to put back. Fluidd itself (GPL-3.0) is already on the printer.
+
+## Print watch
+
+- TJpgDec (Tiny JPEG Decompressor) by ChaN, used by the Print watch helper to read camera pictures. Its own licence is in `watch/LICENSE.txt`: free to use, change and share, with the copyright notice kept.
+- Print watch uses detection data derived from two image collections on Roboflow Universe, both under the Creative Commons Attribution 4.0 licence (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/):
+  - "Spaghetti 3D" by 3D Printing Failure
+  - "3d printer fail detection" by biplob004
+  The original pictures are not included in WarRig.
+
+## Not shipped with WarRig
+
+These are used by WarRig but are not part of it, and are not covered by its licence:
+
+- Klipper and Moonraker (GPL-3.0) are already on the printer. WarRig talks to them and does not ship them.
+- Tailscale is downloaded from Tailscale by the PC tool only when you set up remote access, under Tailscale's own terms.
+- ntfy is a separate app and service you choose to use for phone alerts, under its own terms.
