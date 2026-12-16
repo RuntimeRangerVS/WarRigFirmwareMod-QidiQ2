@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.56-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.67-ff9a3c">
   <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.6.0-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
@@ -40,77 +40,64 @@ button puts the printer back to stock.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.3.56
+## What's new in V1.3.67
 
-Everything since V1.3.40. Install the whole update (screen and print macros together), check the chute and the
+Everything since V1.3.56. Install the whole update (screen and print macros together), check the chute and the
 wiper are clear, and watch the first print.
 
-**Synced with the slicer**
+**Box: load, unload and eject**
 
 | | |
 |---|---|
-| **Build plate from the slicer** | Every print uses the plate it was sliced for – also from QIDI Studio and OrcaSlicer profiles that do not send it, because the printer reads it from the print file when it is opened. A plate picked on the Start print page is for that print only. |
-| **Nozzle from the slicer** | The nozzle size in Settings > Printer is set from each print file, without a question; the top bar says when it changes. |
-| **Slots from the slicer** | The slots you pick in OrcaSlicer or QIDI Studio are the slots the box prints from. *Slicer slots* (Box options) switches between *As picked* and a fixed slot. |
-| **Right filament check** | The check before a print only looks at the filaments the file really uses (from its own grams per filament), so an unused filament in the project no longer gives a warning. Prints started from the slicer or Fluidd are checked once their start is over. |
-| **Right material on Files** | A file shows the material it prints with – a project with PETG as filament 1 that prints only in PLA shows PLA, and a print with two materials shows both (PLA/ABS). |
-| **Spool weight on multicolour prints** | The grams of each colour come off the slot it printed from, also for OrcaSlicer files that keep the grams at the end of the file. |
+| **Eject with two boxes** | Eject no longer stops with QDE_004_021 when the box has lost track of the loaded slot: the filament is cut and pulled out of the head first, then the slot is wound back. |
+| **Eject never cuts the wrong filament** | Ejecting one slot never cuts another slot's filament or the external spool. If the box does not know what is in the head, it says to unload first and nothing moves. |
+| **One step on the printer** | Eject of the slot in the head is one command (unload, settle, wind back). If the unload stops, nothing is wound back. Eject is refused while printing or paused. |
+| **Eject confirmation** | The slot's spool details are cleared once the slot reads empty. If that cannot be confirmed, the details are kept and the screen says so. |
+| **Load** | When the head holds filament the box cannot place, Load says so before anything moves. A runout sensor that sticks no longer makes Load say "already loaded". |
+| **Head sensors** | When the two head sensors disagree, the screen asks whether there is filament in the head and carries on with your answer. A sensor that does not answer counts as "not known", never as "empty". |
+| **More boxes work** | Boxes that do not report their slot sensors, and printers whose box bus reads 0, work normally. With two boxes, only a box that reports itself offline is refused. |
+| **Unload head** | When the box has lost track of the head, the Filament page and the QDE_004_021 pop-up offer *Unload head* (cut and pull out, asks first). |
+| **Box errors explained** | Every box error (QDE_004) says what to do, in the screen's language. Retry is only offered where it can help. |
 
-**Screen**
+**External spool**
 
 | | |
 |---|---|
-| **Top bar instead of pop-ups** | A running job (bed mesh, PID, saving logs …) is one line in the top bar with its step and time; tap it for the steps and Abort. A job that finishes fine says *Done* there and goes by itself – the job screen only opens when a job stops or fails. Messages show in the same place, one at a time, so nothing lands on top of anything else. Questions that need an answer (Stop, installs, deleting) still ask. |
-| **Toolbox as six cards** | Print, Tools, Levelling, Tuning, Tweaks and Care, each with its own page. The print options moved from Settings to Toolbox > Print. |
-| **New Files page** | Printer and USB tabs, newest first or A–Z (remembered), search, the last print on top with *Print again*, and a panel for the picked file with its time, filament, layers and a slot check. A file the spool is too low for is marked in amber. |
-| **Print summary** | When a print ends, Home shows its time against the estimate, the filament used and what the spool has left. |
-| **Fluidd and phone app pictures** | The printer's file service tells Fluidd where a file's picture is but never saves it there – the stock screen did that. WarRig now saves the picture as soon as a file arrives (also *upload and print*), where Fluidd, Mobileraker and Home Assistant look for it, and fills in missing ones at start-up. |
-| **System page** | Restart Klipper, restart Moonraker, logs and power as four big buttons, the printer's CPU, RAM, storage, CPU temperature and time since start, and a *Printer status* row that opens Care > Health. |
-| **Care > Health** | What happened over the last 7 days – prints, Klipper stops, fan warnings, board temperature, storage, box and printer codes – with *Reset* to start it fresh. |
-| **After an update** | One line in the top bar, once; tap it to see what is new. |
-| **Text that fits** | Text keeps its size – no more growing, shrinking or flashing. Text that does not fit goes onto a second line and its card grows. |
-| **Edit slot** | Three tabs – Material, Colour, Spool. A weight you type shows at once and is sent to Spoolman for a linked slot. Spoolman rows only show when a Spoolman server is found. |
-| **More than one box** | Each box shows its own temperature and humidity and has its own drying timer. Stop heat switches a box off with one press. |
-| **Icon colour** | Display & sound: icons in the theme colour (default), coloured by topic, or white. |
-| **Care hours** | Maintenance reminders count print hours, not days. |
-| **New start screen** | A cleaner boot screen with a thin progress bar and one status line. |
+| **Slots come back** | After the external spool is unloaded - from the screen, Fluidd or the slicer - it is marked as out and the box is switched back on, so the slots show their spools again. |
+| **Inventory stays visible** | The box slots stay on the Filament page while a print runs from the external spool. |
 
 **Printing**
 
 | | |
 |---|---|
-| **"Fan problem" (QDE_002_001) fixed** | The printer's own fan check added up the short part-fan bursts of every colour change over a print and then said the fan had failed. Its count now starts again whenever the fan switches off. A fan that really does not turn is still reported. |
-| **Filament & movement** | Toolbox > Tweaks: *Faster purge*, *Short purge wait*, *Purge by colour*, *Skip extra Z lift* and *Park at chute when idle*, with *All off (stock)*. All off by default. |
-| **Faster print start** | Quick and Fastest heat the bed and nozzle earlier. Smart mesh probes the whole bed if any object outline is missing. |
-| **Anti-ooze start** | Optional (off by default): the head waits high while the nozzle heats, then on the prime line for the last few degrees. |
-| **Pause at layer** | Set on the Start print page: the print pauses at the layers you pick. |
-| **After print** | Clean air (chamber and side fans for a few minutes), Auto power off through a Shelly or Tasmota smart plug, and a *Part ready* phone alert. |
-| **Box heater at print start** | If a box is drying when a print starts, the screen asks whether to keep drying during the print. |
-| **External spool** | The load keeps the nozzle hot, purges at full temperature, wipes the nozzle and drops the purge down the chute. After an unload the spool shows empty. M603 unloads the toolhead only. |
-| **Parking** | The head lifts 10 mm before moving sideways after a cancel or a finished print; a cancelled print parks front right like stock. |
-| **Purge per material** | A purge amount for each material. |
+| **Prints sent from OrcaSlicer** | When nothing was picked for the print, each filament goes to the slot with its colour and material. Anything unclear stays as it was, and the console says what changed. |
+| **QIDI Studio files** | Start print lists every colour the file prints with, ready to map to a slot. An unused filament 1 in the project no longer gives "Check the filament". |
+| **Anti-ooze start** | Off or Prime line. After probing, the nozzle finishes heating over the purge line; it no longer goes back to the chute. Off by default. |
+| **Power-loss resume** | The print position is saved again while printing, so there is something to resume after a power cut. |
 
-**Network and system**
+**Fans and heaters**
 
 | | |
 |---|---|
-| **LAN only** | Settings > Network: switches the printer's own cloud connection off or on. The WarRig app and Tailscale keep working. Replaces *Maker's cloud link off* in Tweaks (moved over by itself). The System page shows *Cloud sign-in refused* when the maker's cloud turns the printer down. |
-| **Logs without secrets** | The logs zip says what goes in and what is left out; passwords, keys and logins are taken out of every file, and the last five prints are added. |
-| **Toolhead accelerometer fix** | Checked against every Q2 firmware from 01.01.02.01 to 01.01.03.04 – all of them carry the same toolhead firmware (02.02.01.08), so the fix works on all of them. On older firmware the screen says to update the printer firmware first. When the fix does not start, the screen says why. |
-| **Fluidd box panel** | Now also tries on firmware it was not made for, with the fix's own steps; the page file is only changed when every step fits, and the stock file is kept. |
-| **Older firmware** | Box slots on 01.01.02 and 01.01.03.02 (which keep the filament as a number) show the right material. |
+| **Fan sliders** | The part fan and side fan sliders on the Air system page show the real speed while printing (they showed 0 %). |
+| **"Fan problem"** | A part fan the slicer sets under 20 % may not start; that no longer counts as a broken fan. A fan that does not turn at a higher speed is still reported. |
+| **Heater stops** | Stops from the chamber or box heater ("not heating at expected rate") say what to check: door and lid. |
 
-**WarRig Control 2.6**
+**PID nozzle and PID bed**
 
 | | |
 |---|---|
-| **Control Centre** | Log review, cloud and LAN state and a camera picture for each printer. |
-| **Colour themes** | Pick the program's colours. |
-| **Update check** | Compares the build too, so a newer build of the same version is offered. |
+| **Tune at your temperature** | Toolbox > Tuning: pick the temperature you print at; for the nozzle also the part fan speed and an optional smoothing test. |
+| **Holding check** | The heater is checked before and after the tune - how far it swings, the overshoot and when it is steady - with the old and new values side by side. |
+| **Keep new, Discard, Back to stock** | Nothing is saved until you press *Keep new*. *Discard* keeps what was there; *Back to stock* returns to the printer's own values. Both saves are refused during a print, and the screen says "saved" once the printer shows it. |
+| **Warm bed** | A warm bed can start now, or wait until it is under 35 °C for a more accurate tune. |
 
-**Removed:** the setup wizard (the first start asks for the language only), Print assist, the print queue, the
-tuning tower, firmware retraction, skew correction (saved skew settings are cleared on install) and the orange
-stripe under page titles. Print watch (camera failure detection) is on the screen but locked for now.
+**Also**
+
+- The saved log holds the box's record of the loaded slot and head sensor, and the box inventory before and after
+  filament commands.
+- The Updates page scrolls where its list is long.
+- All new messages are translated into the other 11 languages.
 
 <p align="center"><img src="docs/images/screens2/09_toolbox_tools.png" width="49%"> <img src="docs/images/screens2/32_files.png" width="49%"></p>
 <p align="center"><img src="docs/images/screens2/31_print_done.png" width="49%"> <img src="docs/images/screens2/35_system.png" width="49%"></p>
@@ -203,7 +190,10 @@ paper test.
   Off until you keep a result.
 - **Homing:** every sensitivity level tested – red stops early, green stops at the frame, grey stops late – with the
   middle green level offered for each motor.
-- **PID, pressure advance, flow rate, extruder and chamber Z** each have their own guided page, and their saved
+- **PID nozzle and PID bed:** tuned at the temperature you print at, with a holding check before and after and the
+  old and new values side by side. *Keep new* saves (Klipper restarts), *Discard* changes nothing, *Back to stock*
+  returns to the printer's own values.
+- **Pressure advance, flow rate, extruder and chamber Z** each have their own guided page, and their saved
   values show on the cards.
 
 #### Board fan
@@ -285,7 +275,7 @@ wrong (versions, settings and the last errors, no passwords), on the printer and
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.56.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.67.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`, in the zip).
