@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.67-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.68-ff9a3c">
   <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.6.0-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
@@ -40,7 +40,7 @@ button puts the printer back to stock.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.3.67
+## What's new in V1.3.68
 
 Everything since V1.3.56. Install the whole update (screen and print macros together), check the chute and the
 wiper are clear, and watch the first print.
@@ -64,6 +64,7 @@ wiper are clear, and watch the first print.
 | | |
 |---|---|
 | **Slots come back** | After the external spool is unloaded - from the screen, Fluidd or the slicer - it is marked as out and the box is switched back on, so the slots show their spools again. |
+| **Load is always there** | Load is also offered on EXT when the head already feels filament (pushed in by hand before a load), so it can still be heated, fed and purged. |
 | **Inventory stays visible** | The box slots stay on the Filament page while a print runs from the external spool. |
 
 **Printing**
@@ -97,6 +98,7 @@ wiper are clear, and watch the first print.
 - The saved log holds the box's record of the loaded slot and head sensor, and the box inventory before and after
   filament commands.
 - The Updates page scrolls where its list is long.
+- A printer without a box no longer shows its four slots as "Offline".
 - All new messages are translated into the other 11 languages.
 
 <p align="center"><img src="docs/images/screens2/09_toolbox_tools.png" width="49%"> <img src="docs/images/screens2/32_files.png" width="49%"></p>
@@ -275,7 +277,7 @@ wrong (versions, settings and the last errors, no passwords), on the printer and
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.67.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.68.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`, in the zip).
