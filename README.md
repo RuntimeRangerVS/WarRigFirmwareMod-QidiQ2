@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.67-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.92-ff9a3c">
   <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.6.0-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
@@ -18,7 +18,7 @@
 
 ## Contents
 
-[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1356) · [The pages](#the-pages) ·
+[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1392) · [The pages](#the-pages) ·
 [Install](#install) · [WarRig Control](#warrig-control) · [Compatibility](#compatibility) ·
 [Pros and cons](#pros-and-cons) · [Safety](#safety) · [Ecosystem](#the-warrig-ecosystem) · [FAQ](#faq) ·
 [License](#license)
@@ -40,63 +40,70 @@ button puts the printer back to stock.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.3.67
+## What's new in V1.3.92
 
-Everything since V1.3.56. Install the whole update (screen and print macros together), check the chute and the
+Everything since V1.3.67. Install the whole update (screen and print macros together), check the chute and the
 wiper are clear, and watch the first print.
+
+**Pressure advance, measured by the nozzle (new, in testing)**
+
+The Q2's nozzle has a load cell. WarRig uses it to measure pressure advance over the purge chute – no test print.
+
+| | |
+|---|---|
+| **Measure** | Toolbox > Tuning > Pressure advance has a *Measure* card when the printer is idle. Pick the temperature (the loaded material's own is offered) and tap *Measure*. The nozzle heats, then the extruder switches between slow and fast 30 times while the load cell feels the force – about a minute once hot. |
+| **Live** | The measuring page shows the nozzle force as it happens, which switch it is on and the time left. *Stop* ends it at the next step and switches the heater off – also while it heats. |
+| **Result** | All switches laid over each other with the fitted curve, the K it gives, and how far K moved over the run. A run whose parts disagree is marked *uneven* and *Measure again* becomes the main button. |
+| **Keep, Just now, Discard** | Nothing is set until you keep it. *Keep* for "material at temperature" sets K and adds it to the measured list; *Just now* sets it until Klipper restarts; *Discard* changes nothing. *Save* on the sheet keeps the K in use as the default. |
+| **Measured list** | Every kept K with its material, temperature and date. Tap a row to use it now. The slicer's own K still wins in a print that sets one. |
+| **Console** | `WARRIG_PA_TEST [TEMP=] [FLOW=]` runs the same test and writes the full recording to `warrig_pa_test.txt` (in the saved log). Its K estimate is given only when every part of the run and both directions agree. |
+
+So far it matched the pattern prints on two filaments (PLA at 220 °C, PETG-CF at 250 °C). K changes a lot with
+temperature, so measure at the temperature you print at.
+
+**Filament material check**
+
+| | |
+|---|---|
+| **Broken material records** | A slot whose material record the printer cannot use (a number saved as text, say) could stop Klipper when loaded. It is now found before anything heats, cuts or moves, and the screen offers the slot's editor. Nothing is picked for you. |
+| **Works on its own** | The check does not depend on the box monitor. Values that are not a material from the printer's own list are refused; what cannot be judged is never refused. |
+| **Damaged tables** | A filament table that is half-written or damaged is told apart from a whole one; its usable materials still work. The files are looked at every 30 seconds – no Klipper restart needed. |
+| **Same check everywhere** | Load from the screen, `WARRIG_LOAD` and the box's own load command use the same check. A running or paused print is never touched by it. |
 
 **Box: load, unload and eject**
 
 | | |
 |---|---|
-| **Eject with two boxes** | Eject no longer stops with QDE_004_021 when the box has lost track of the loaded slot: the filament is cut and pulled out of the head first, then the slot is wound back. |
-| **Eject never cuts the wrong filament** | Ejecting one slot never cuts another slot's filament or the external spool. If the box does not know what is in the head, it says to unload first and nothing moves. |
-| **One step on the printer** | Eject of the slot in the head is one command (unload, settle, wind back). If the unload stops, nothing is wound back. Eject is refused while printing or paused. |
-| **Eject confirmation** | The slot's spool details are cleared once the slot reads empty. If that cannot be confirmed, the details are kept and the screen says so. |
-| **Load** | When the head holds filament the box cannot place, Load says so before anything moves. A runout sensor that sticks no longer makes Load say "already loaded". |
-| **Head sensors** | When the two head sensors disagree, the screen asks whether there is filament in the head and carries on with your answer. A sensor that does not answer counts as "not known", never as "empty". |
-| **More boxes work** | Boxes that do not report their slot sensors, and printers whose box bus reads 0, work normally. With two boxes, only a box that reports itself offline is refused. |
-| **Unload head** | When the box has lost track of the head, the Filament page and the QDE_004_021 pop-up offer *Unload head* (cut and pull out, asks first). |
-| **Box errors explained** | Every box error (QDE_004) says what to do, in the screen's language. Retry is only offered where it can help. |
+| **Honest results** | A load says *DONE* only when the head and slot readings confirm it, *CHECK* when they cannot, *STOPPED* when it failed. A failure the box reports in the 15 seconds after a job turns *DONE* into *STOPPED*. |
+| **Eject** | The printer confirms the unload before a slot is wound back; if it cannot, nothing is wound back. After a failed unload the next eject stops once, before anything moves. |
+| **Box messages** | Information and warnings from the box (temperature limited, tag reader, box heater) no longer stop a job. |
+| **Preheat on spool selection** | Filament > Options. Off by default: tapping a spool no longer heats the nozzle – it heats when a load, unload or eject is confirmed. |
+| **More in the log** | Both head sensors, the saved and reported slots, the box's own state and a full trace of a failed box command. `WARRIG_BOX_STATE` (console) shows it all and only reads. |
 
-**External spool**
+**Print macros install**
 
 | | |
 |---|---|
-| **Slots come back** | After the external spool is unloaded - from the screen, Fluidd or the slicer - it is marked as out and the box is switched back on, so the slots show their spools again. |
-| **Inventory stays visible** | The box slots stay on the Filament page while a print runs from the external spool. |
+| **Finds the printer's own macros** | It follows what Klipper really loads – every include, includes inside included files, any folder depth. Backup copies, lines switched off with `#` and files renamed to `.bak` are never taken for the loaded ones. |
+| **Says why** | When the printer's own macros are not loaded, nothing is installed or changed, and the message says why: include switched off, file renamed, folder moved or M204 missing. |
+| **Safe install** | The configuration is checked as a snapshot first; if Klipper refuses the new macros, every file is put back exactly as it was. The working copies are kept next to the config folder, so Moonraker no longer warns "Error adding inotify watch". |
+| **Updates bring the source** | An update from the screen brings the matching source, so a later build on the printer builds the right version. |
 
-**Printing**
-
-| | |
-|---|---|
-| **Prints sent from OrcaSlicer** | When nothing was picked for the print, each filament goes to the slot with its colour and material. Anything unclear stays as it was, and the console says what changed. |
-| **QIDI Studio files** | Start print lists every colour the file prints with, ready to map to a slot. An unused filament 1 in the project no longer gives "Check the filament". |
-| **Anti-ooze start** | Off or Prime line. After probing, the nozzle finishes heating over the purge line; it no longer goes back to the chute. Off by default. |
-| **Power-loss resume** | The print position is saved again while printing, so there is something to resume after a power cut. |
-
-**Fans and heaters**
+**Printing, connection and checks**
 
 | | |
 |---|---|
-| **Fan sliders** | The part fan and side fan sliders on the Air system page show the real speed while printing (they showed 0 %). |
-| **"Fan problem"** | A part fan the slicer sets under 20 % may not start; that no longer counts as a broken fan. A fan that does not turn at a higher speed is still reported. |
-| **Heater stops** | Stops from the chamber or box heater ("not heating at expected rate") say what to check: door and lid. |
-
-**PID nozzle and PID bed**
-
-| | |
-|---|---|
-| **Tune at your temperature** | Toolbox > Tuning: pick the temperature you print at; for the nozzle also the part fan speed and an optional smoothing test. |
-| **Holding check** | The heater is checked before and after the tune - how far it swings, the overshoot and when it is steady - with the old and new values side by side. |
-| **Keep new, Discard, Back to stock** | Nothing is saved until you press *Keep new*. *Discard* keeps what was there; *Back to stock* returns to the printer's own values. Both saves are refused during a print, and the screen says "saved" once the printer shows it. |
-| **Warm bed** | A warm bed can start now, or wait until it is under 35 °C for a more accurate tune. |
+| **Slicer prints** | A print sent straight from the slicer no longer prints from the slot saved by the print before it. |
+| **Top bar status** | *Moonraker offline*, *Klipper not ready* or no network address show in the top bar; tap to check again. Klipper is only restarted when the printer was idle – never around a print. |
+| **No double commands** | Load, unload, eject and PID tune follow the printer's progress, without "No reply yet". A filament command that has not answered yet is not sent a second time. |
+| **Filament feed check** | The screen says when the head sensor goes empty while the print is extruding. It stays quiet during filament changes. It only tells you. |
+| **Part fan check** | A part fan set to 40 % or more that reports no speed for 10 seconds is reported. |
+| **New box found** | A new filament box is offered for set-up also on firmware whose box bus reads 0. Nothing is switched on without your yes. |
 
 **Also**
 
-- The saved log holds the box's record of the loaded slot and head sensor, and the box inventory before and after
-  filament commands.
-- The Updates page scrolls where its list is long.
+- Updates that change WarRig's Klipper parts restart Klipper by themselves when the printer is idle and cool.
+- The saved log holds a short connection history (command names only).
 - All new messages are translated into the other 11 languages.
 
 <p align="center"><img src="docs/images/screens2/09_toolbox_tools.png" width="49%"> <img src="docs/images/screens2/32_files.png" width="49%"></p>
@@ -193,8 +200,10 @@ paper test.
 - **PID nozzle and PID bed:** tuned at the temperature you print at, with a holding check before and after and the
   old and new values side by side. *Keep new* saves (Klipper restarts), *Discard* changes nothing, *Back to stock*
   returns to the printer's own values.
-- **Pressure advance, flow rate, extruder and chamber Z** each have their own guided page, and their saved
-  values show on the cards.
+- **Pressure advance:** *Measure* uses the nozzle's load cell over the purge chute and shows the result with its
+  graph – *Keep* for this material and temperature, *Just now* or *Discard*; the *Measured list* keeps every kept
+  K. While printing, the same page tunes it live in steps of 0.001 and 0.005.
+- **Flow rate, extruder and chamber Z** each have their own guided page, and their saved values show on the cards.
 
 #### Board fan
 
@@ -275,7 +284,7 @@ wrong (versions, settings and the last errors, no passwords), on the printer and
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.67.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.92.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`, in the zip).
@@ -348,7 +357,7 @@ toolhead accelerometer fix runs on toolhead firmware 02.02.01.08, which every st
 - A clearer touchscreen in 12 languages, with messages in the top bar instead of pop-ups.
 - Shorter print starts – every change is a switch that is off by default.
 - More calibration: input shaper with Keep or Close, phase correction, homing sensitivity, bed screws by probe,
-  chamber Z, mesh settings.
+  chamber Z, mesh settings, PID with a holding check, and pressure advance measured by the nozzle's load cell.
 - Plate, nozzle and slots follow the slicer, and file pictures show in Fluidd and phone apps.
 - Better box handling: loads that finish properly, spool weight that counts every print, drying, and fixes for
   the box sensor and tag reading that stop the stock printer.
@@ -395,6 +404,8 @@ toolhead accelerometer fix runs on toolhead firmware 02.02.01.08, which every st
 - Print macros and Klipper changes are undone at once if Klipper does not come back ready.
 - The board fan goes to full speed if Klipper shuts down or the printer gets hot.
 - Moving filament by hand only works with the nozzle at 170 °C or more and never during a print.
+- Pressure advance *Measure* runs only when the printer is idle, extrudes over the purge chute only, switches the
+  heater off at the end or on *Stop*, and sets nothing until you keep a result.
 
 ---
 
@@ -483,6 +494,8 @@ phase correction based on [klipper-phase-correction](https://github.com/tetsu97/
 the Fluidd box panel fix by Jonathall ([qidi-q2-fluidd-box-fix](https://github.com/Jonathall/qidi-q2-fluidd-box-fix)),
 and optional [Tailscale](https://tailscale.com) and [ntfy](https://ntfy.sh). See the
 [third-party notices](THIRD_PARTY_NOTICES.md).
+
+**Contributors:** Claude (Anthropic).
 
 WarRig is free. If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/warrigdev) – optional, and
 bug reports and ideas are just as welcome.
