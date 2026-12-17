@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.93-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.94-ff9a3c">
   <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.6.0-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
@@ -18,7 +18,7 @@
 
 ## Contents
 
-[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1393) · [The pages](#the-pages) ·
+[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1394) · [The pages](#the-pages) ·
 [Install](#install) · [WarRig Control](#warrig-control) · [Compatibility](#compatibility) ·
 [Pros and cons](#pros-and-cons) · [Safety](#safety) · [Ecosystem](#the-warrig-ecosystem) · [FAQ](#faq) ·
 [License](#license)
@@ -40,10 +40,28 @@ button puts the printer back to stock.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.3.93
+## What's new in V1.3.94
 
 Everything since V1.3.67. Install the whole update (screen and print macros together), check the chute and the
 wiper are clear, and watch the first print.
+
+**Live calibration screens (new)**
+
+While a calibration runs, its screen draws what the printer measures, as it measures it – no more waiting behind
+a list of steps. Nothing extra is sent to the printer: the pictures come from what it already reports.
+
+<p align="center"><img src="docs/images/screens2/42_live_mesh.png" width="49%"> <img src="docs/images/screens2/43_live_ztilt.png" width="49%"></p>
+<p align="center"><img src="docs/images/screens2/44_live_shaper.png" width="49%"> <img src="docs/images/screens2/45_live_pid.png" width="49%"></p>
+<p align="center"><img src="docs/images/screens2/46_live_phase.png" width="49%"> <img src="docs/images/screens2/47_live_homing.png" width="49%"></p>
+
+| | |
+|---|---|
+| **Bed mesh** (also Full level, bed screws) | Every probe point appears at its place on the bed, coloured by height, with the range so far and where the highest and lowest points are |
+| **Z tilt** | One bar per pass – how far apart the two sides are – against the tolerance line |
+| **Input shaper** | The frequency the head shakes at right now; each axis's vibration curve appears once it is measured |
+| **PID nozzle / bed** | The temperature over time against the target, each swing counted |
+| **Phase correction** | The wobble at each speed before (grey) and after (green) the correction |
+| **Homing** | Every sensitivity level tested: red stops early, green at the frame, grey late |
 
 **A new look**
 
@@ -197,6 +215,13 @@ mesh the screen compares it with the last one at the same bed temperature and wa
 Bed screws are measured by the nozzle at the four corners and shown with the turn for each screw – or use the
 paper test.
 
+#### Live calibration screens
+
+<img src="docs/images/screens2/42_live_mesh.png" width="49%"> <img src="docs/images/screens2/44_live_shaper.png" width="49%">
+
+Bed mesh, Z tilt, input shaper, PID, phase correction and homing each draw their measurements live while they run,
+with one line saying where the printer is up to. Hide keeps them running in the top bar.
+
 #### Tuning
 
 <img src="docs/images/screens2/13_tuning.png" width="49%"> <img src="docs/images/screens2/14_input_shaper.png" width="49%">
@@ -297,7 +322,7 @@ wrong (versions, settings and the last errors, no passwords), on the printer and
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.93.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.94.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`, in the zip).
