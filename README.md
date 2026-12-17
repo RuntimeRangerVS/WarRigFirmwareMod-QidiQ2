@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.92-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.93-ff9a3c">
   <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.6.0-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
@@ -18,7 +18,7 @@
 
 ## Contents
 
-[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1392) · [The pages](#the-pages) ·
+[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1393) · [The pages](#the-pages) ·
 [Install](#install) · [WarRig Control](#warrig-control) · [Compatibility](#compatibility) ·
 [Pros and cons](#pros-and-cons) · [Safety](#safety) · [Ecosystem](#the-warrig-ecosystem) · [FAQ](#faq) ·
 [License](#license)
@@ -40,10 +40,18 @@ button puts the printer back to stock.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.3.92
+## What's new in V1.3.93
 
 Everything since V1.3.67. Install the whole update (screen and print macros together), check the chute and the
 wiper are clear, and watch the first print.
+
+**A new look**
+
+| | |
+|---|---|
+| **Black backgrounds** | Pages and the side bar are black; cards stay very dark grey so pages keep their depth. The theme colour works as before. |
+| **Filament page** | The grey box panel is gone – the spools, slot tags and head stand on the page. |
+| **Load and unload ring** | The ring round the head sits round its window, and turns in the theme colour once the nozzle is hot (it was green, which read as "done" while it still ran). |
 
 **Pressure advance, measured by the nozzle (new, in testing)**
 
@@ -60,6 +68,9 @@ The Q2's nozzle has a load cell. WarRig uses it to measure pressure advance over
 
 So far it matched the pattern prints on two filaments (PLA at 220 °C, PETG-CF at 250 °C). K changes a lot with
 temperature, so measure at the temperature you print at.
+
+<p align="center"><img src="docs/images/screens2/38_pa_measuring.png" width="49%"> <img src="docs/images/screens2/39_pa_result.png" width="49%"></p>
+<p align="center"><img src="docs/images/screens2/37_pa_measure.png" width="49%"> <img src="docs/images/screens2/40_pa_measured_list.png" width="49%"></p>
 
 **Filament material check**
 
@@ -200,6 +211,8 @@ paper test.
 - **PID nozzle and PID bed:** tuned at the temperature you print at, with a holding check before and after and the
   old and new values side by side. *Keep new* saves (Klipper restarts), *Discard* changes nothing, *Back to stock*
   returns to the printer's own values.
+<img src="docs/images/screens2/39_pa_result.png" width="49%"> <img src="docs/images/screens2/41_pa_uneven.png" width="49%">
+
 - **Pressure advance:** *Measure* uses the nozzle's load cell over the purge chute and shows the result with its
   graph – *Keep* for this material and temperature, *Just now* or *Discard*; the *Measured list* keeps every kept
   K. While printing, the same page tunes it live in steps of 0.001 and 0.005.
@@ -284,7 +297,7 @@ wrong (versions, settings and the last errors, no passwords), on the printer and
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.92.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.93.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`, in the zip).
