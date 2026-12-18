@@ -1,6 +1,7 @@
 # Third-party notices
 
-The [GNU General Public License, version 3](LICENSE) applies to material owned by RuntimeRangerVS.
+WarRig's own program is all rights reserved, and the parts listed in [LICENSE.md](LICENSE.md) that are based on
+GPL-3.0 work stay under the [GNU General Public License, version 3](LICENSE).
 The components and upstream material described below are subject to their respective terms.
 
 ## LVGL (graphics library, including its QR code generator)
@@ -59,7 +60,7 @@ Since BUILD 58, `macros/kpatch.py` in the WarRig package makes two small changes
 `klippy/extras/save_variables.py` and `klippy/configfile.py` on the printer (safe saved-variable writes and a light
 restart after SAVE_CONFIG). Klipper is licensed under the
 [GNU General Public License, version 3](https://github.com/Klipper3d/klipper/blob/master/COPYING); the changed lines
-in `kpatch.py` are under GPLv3 like the rest of WarRig. A copy of each original file is kept on the printer as
+in `kpatch.py` are under GPLv3. A copy of each original file is kept on the printer as
 `<file>.warrig_orig`, and removing WarRig puts the originals back.
 
 ## Toolhead accelerometer fix
@@ -81,7 +82,7 @@ shipped with WarRig.
 [klipper-phase-correction](https://github.com/tetsu97/klipper-phase-correction) by tetsu97 at commit `136ece2`,
 licensed under GPLv3, unchanged apart from its first lines. `klippy/warrig_phase.py` and `klippy/warrig_phase_cal.py`
 follow that project's method (step-timing correction and its accelerometer calibration), rewritten for the Q2's
-Klipper; they are under GPLv3 like the rest of WarRig. The install builds the C part on the printer against the
+Klipper; they are under GPLv3. The install builds the C part on the printer against the
 printer's own Klipper.
 
 ## Fluidd box panel fix

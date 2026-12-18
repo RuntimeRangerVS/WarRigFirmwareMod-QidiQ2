@@ -5,10 +5,10 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.94-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.4.14-ff9a3c">
   <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.6.0-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
-  <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
+  <img alt="License" src="https://img.shields.io/badge/licence-see%20LICENSE.md-555">
   <a href="https://buymeacoffee.com/warrigdev"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20WarRig-ffdd00?logo=buymeacoffee&logoColor=black"></a>
 </p>
 
@@ -18,7 +18,7 @@
 
 ## Contents
 
-[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1394) · [The pages](#the-pages) ·
+[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1414) · [The pages](#the-pages) ·
 [Install](#install) · [WarRig Control](#warrig-control) · [Compatibility](#compatibility) ·
 [Pros and cons](#pros-and-cons) · [Safety](#safety) · [Ecosystem](#the-warrig-ecosystem) · [FAQ](#faq) ·
 [License](#license)
@@ -40,103 +40,76 @@ button puts the printer back to stock.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.3.94
+## What's new in V1.4.14
 
-Everything since V1.3.67. Install the whole update (screen and print macros together), check the chute and the
-wiper are clear, and watch the first print.
+Everything since V1.3.94. Install the whole update (screen and print macros together) and switch the printer off and
+on afterwards.
 
-**Live calibration screens (new)**
+**A new look: Graphite**
 
-While a calibration runs, its screen draws what the printer measures, as it measures it – no more waiting behind
-a list of steps. Nothing extra is sent to the printer: the pictures come from what it already reports.
-
-<p align="center"><img src="docs/images/screens2/42_live_mesh.png" width="49%"> <img src="docs/images/screens2/43_live_ztilt.png" width="49%"></p>
-<p align="center"><img src="docs/images/screens2/44_live_shaper.png" width="49%"> <img src="docs/images/screens2/45_live_pid.png" width="49%"></p>
-<p align="center"><img src="docs/images/screens2/46_live_phase.png" width="49%"> <img src="docs/images/screens2/47_live_homing.png" width="49%"></p>
+<p align="center"><img src="docs/images/screens2/01_home_printing.png" width="49%"> <img src="docs/images/screens2/06_control.png" width="49%"></p>
+<p align="center"><img src="docs/images/screens2/19_display_sound.png" width="49%"> <img src="docs/images/screens2/25_network.png" width="49%"></p>
 
 | | |
 |---|---|
-| **Bed mesh** (also Full level, bed screws) | Every probe point appears at its place on the bed, coloured by height, with the range so far and where the highest and lowest points are |
-| **Z tilt** | One bar per pass – how far apart the two sides are – against the tolerance line |
-| **Input shaper** | The frequency the head shakes at right now; each axis's vibration curve appears once it is measured |
-| **PID nozzle / bed** | The temperature over time against the target, each swing counted |
-| **Phase correction** | The wobble at each speed before (grey) and after (green) the correction |
-| **Homing** | Every sensitivity level tested: red stops early, green at the frame, grey late |
+| **Calmer pages** | Near-black pages, graphite cards with a thin edge and grey icons. The theme colour is kept for what matters: the page you are on, the main button, switches, sliders, progress and anything that needs you. Icon colour has a new choice, *Grey* (the default). |
+| **State dots** | Cards say how things stand with a coloured dot – green done or OK, amber look at it, grey not run yet: Toolbox, Levelling, Tuning, Settings, Updates and Care. Warnings show as an amber or red edge instead of a coloured fill. |
+| **Top bar** | A small chip at the top right on every page – *Ready*, *Heating the nozzle*, *Printing 42%*, *Paused* – with *STOP* at its end while a print runs. On Home the print card already says it, so the chip stays away there. |
+| **Pages** | Control cards get a second line (the target temperature, the speed's name, *Homed* / *Not homed*). Display & sound and Network are grouped into cards. Home lines up the temperatures from the left. The side bar has new outline icons. |
+| **Job screens** | Cleaning, levelling and tuning jobs show their name in spaced capitals, a state chip and *Stop*; load, unload, clean, extrude and cold pull show a live graph of the nozzle. |
 
-**A new look**
+**Updates, rebuilt**
 
-| | |
-|---|---|
-| **Black backgrounds** | Pages and the side bar are black; cards stay very dark grey so pages keep their depth. The theme colour works as before. |
-| **Filament page** | The grey box panel is gone – the spools, slot tags and head stand on the page. |
-| **Load and unload ring** | The ring round the head sits round its window, and turns in the theme colour once the nozzle is hot (it was green, which read as "done" while it still ran). |
-
-**Pressure advance, measured by the nozzle (new, in testing)**
-
-The Q2's nozzle has a load cell. WarRig uses it to measure pressure advance over the purge chute – no test print.
+<p align="center"><img src="docs/images/screens2/20_updates.png" width="49%"> <img src="docs/images/screens2/08_temperature.png" width="49%"></p>
 
 | | |
 |---|---|
-| **Measure** | Toolbox > Tuning > Pressure advance has a *Measure* card when the printer is idle. Pick the temperature (the loaded material's own is offered) and tap *Measure*. The nozzle heats, then the extruder switches between slow and fast 30 times while the load cell feels the force – about a minute once hot. |
-| **Live** | The measuring page shows the nozzle force as it happens, which switch it is on and the time left. *Stop* ends it at the next step and switches the heater off – also while it heats. |
-| **Result** | All switches laid over each other with the fitted curve, the K it gives, and how far K moved over the run. A run whose parts disagree is marked *uneven* and *Measure again* becomes the main button. |
-| **Keep, Just now, Discard** | Nothing is set until you keep it. *Keep* for "material at temperature" sets K and adds it to the measured list; *Just now* sets it until Klipper restarts; *Discard* changes nothing. *Save* on the sheet keeps the K in use as the default. |
-| **Measured list** | Every kept K with its material, temperature and date. Tap a row to use it now. The slicer's own K still wins in a print that sets one. |
-| **Console** | `WARRIG_PA_TEST [TEMP=] [FLOW=]` runs the same test and writes the full recording to `warrig_pa_test.txt` (in the saved log). Its K estimate is given only when every part of the run and both directions agree. |
+| **One state card** | Up to date / update ready, the version and when it was checked, *What's new* for the update, and one button – *Install* or *Check now*. |
+| **The parts** | Print macros, stock firmware (factory updates blocked) and board firmware, then *Auto check*, *Update from USB* and *Roll back*. |
+| **Finishing an update** | After an install the printer checks it is idle and cool, then offers *Restart now* or *Restart later* (Settings > Updates > *Finish update*). An update that changes Klipper's parts finishes with the restart that loads them. |
+| **USB** | *Update from USB* installs a newer WarRig update zip from the root of a USB stick – never just because a stick is put in. |
 
-So far it matched the pattern prints on two filaments (PLA at 220 °C, PETG-CF at 250 °C). K changes a lot with
-temperature, so measure at the temperature you print at.
+**Live graphs** – the Temperature page shows the last minute as soon as it opens, in tenths of a degree; the scale
+follows the readings and each heater's target is a dashed line.
 
-<p align="center"><img src="docs/images/screens2/38_pa_measuring.png" width="49%"> <img src="docs/images/screens2/39_pa_result.png" width="49%"></p>
-<p align="center"><img src="docs/images/screens2/37_pa_measure.png" width="49%"> <img src="docs/images/screens2/40_pa_measured_list.png" width="49%"></p>
+**Filament and the box**
 
-**Filament material check**
+<p align="center"><img src="docs/images/screens2/03_filament.png" width="49%"> <img src="docs/images/screens2/33_edit_slot.png" width="49%"></p>
 
 | | |
 |---|---|
-| **Broken material records** | A slot whose material record the printer cannot use (a number saved as text, say) could stop Klipper when loaded. It is now found before anything heats, cuts or moves, and the screen offers the slot's editor. Nothing is picked for you. |
-| **Works on its own** | The check does not depend on the box monitor. Values that are not a material from the printer's own list are refused; what cannot be judged is never refused. |
-| **Damaged tables** | A filament table that is half-written or damaged is told apart from a whole one; its usable materials still work. The files are looked at every 30 seconds – no Klipper restart needed. |
-| **Same check everywhere** | Load from the screen, `WARRIG_LOAD` and the box's own load command use the same check. A running or paused print is never touched by it. |
+| **Colour cards** | Each slot is a colour card with its material and grams and a level line for what is left; the slot in the head has an outline in the theme colour, and a light runs along the tube while it loads or unloads. |
+| **Shared spool assignments** | On firmware 01.01.03.x with WarRig's Klipper parts installed, the printer holds each slot's material and colour, so the WarRig screen, QIDI Studio's Device page and the WarRig OrcaSlicer plugin see the same thing. With the box hook on, a QIDI Studio material name WarRig does not recognise is refused before the box or the external spool is changed. The slot editor's *Save* saves straight away. |
+| **Material lists** | The list follows the nozzle size set in Settings > Printer (also when a print file changes it). A missing table for that size is never swapped for the 0.4 mm one. |
+| **Drying** | The time left under *Dry* now counts down. |
 
-**Box: load, unload and eject**
-
-| | |
-|---|---|
-| **Honest results** | A load says *DONE* only when the head and slot readings confirm it, *CHECK* when they cannot, *STOPPED* when it failed. A failure the box reports in the 15 seconds after a job turns *DONE* into *STOPPED*. |
-| **Eject** | The printer confirms the unload before a slot is wound back; if it cannot, nothing is wound back. After a failed unload the next eject stops once, before anything moves. |
-| **Box messages** | Information and warnings from the box (temperature limited, tag reader, box heater) no longer stop a job. |
-| **Preheat on spool selection** | Filament > Options. Off by default: tapping a spool no longer heats the nozzle – it heats when a load, unload or eject is confirmed. |
-| **More in the log** | Both head sensors, the saved and reported slots, the box's own state and a full trace of a failed box command. `WARRIG_BOX_STATE` (console) shows it all and only reads. |
-
-**Print macros install**
+**Pressure advance (BETA)**
 
 | | |
 |---|---|
-| **Finds the printer's own macros** | It follows what Klipper really loads – every include, includes inside included files, any folder depth. Backup copies, lines switched off with `#` and files renamed to `.bak` are never taken for the loaded ones. |
-| **Says why** | When the printer's own macros are not loaded, nothing is installed or changed, and the message says why: include switched off, file renamed, folder moved or M204 missing. |
-| **Safe install** | The configuration is checked as a snapshot first; if Klipper refuses the new macros, every file is put back exactly as it was. The working copies are kept next to the config folder, so Moonraker no longer warns "Error adding inotify watch". |
-| **Updates bring the source** | An update from the screen brings the matching source, so a later build on the printer builds the right version. |
+| **Measure** | The Measure card names the filament it will push and its slot; pick another spool from the card (*Load first* asks before anything loads). |
+| **Measured list** | The bin on a row deletes it (it asks first). A new result says which entry it replaces. |
+| **At print start** | Print options > Before print > *Measured PA* (off by default) sets the measured K for the print's material within 10 °C of its temperature. A K set by the file itself still wins. |
 
-**Printing, connection and checks**
+**More**
 
 | | |
 |---|---|
-| **Slicer prints** | A print sent straight from the slicer no longer prints from the slot saved by the print before it. |
-| **Top bar status** | *Moonraker offline*, *Klipper not ready* or no network address show in the top bar; tap to check again. Klipper is only restarted when the printer was idle – never around a print. |
-| **No double commands** | Load, unload, eject and PID tune follow the printer's progress, without "No reply yet". A filament command that has not answered yet is not sent a second time. |
-| **Filament feed check** | The screen says when the head sensor goes empty while the print is extruding. It stays quiet during filament changes. It only tells you. |
-| **Part fan check** | A part fan set to 40 % or more that reports no speed for 10 seconds is reported. |
-| **New box found** | A new filament box is offered for set-up also on firmware whose box bus reads 0. Nothing is switched on without your yes. |
+| **Boot screen** | The WarRig wordmark and a start-up checklist – screen, network, Moonraker, Klipper, filament box, print macros – each ticked as it comes up, with about how long is left. |
+| **Sleep screens** | Printing: a ring with the percentage and layer, the file, time left and the temperatures. Paused turns amber. Idle: a big clock and the date. |
+| **Clean up** (Settings) | Old Klipper and Moonraker logs, test logs, old config backups and (if ticked) the previous build, each with its size; the Settings tile says how much can go. Today's and yesterday's logs and the newest 5 backups always stay. *Auto clean* is off unless you switch it on. |
+| **Home** | A stopped print gets its own red card: how long it ran and how far it got, with *Print again*. |
+| **Tweaks** | The board fan sits next to the Fluidd box panel. |
+| **Faster screen** | Pages no longer re-measure their text several times a second, and the Filament page only redraws what moves. |
+| **Installing** | WarRig Control says why a printer is not ready for an install (which heater is still on, what is still warm) instead of "left alone". An install is no longer refused when Klipper has stopped on an error, so a reinstall can repair it. |
+| **Logs to USB** | Only the newest logs are packed – much faster, with progress. |
+| **Klipper fixes left out** | Phase correction, PID, homing and pressure advance now say why they are not available, and Toolbox > Tweaks > *Safe saving* offers to turn the fixes on. |
+| **Toolhead fix** | Says 3 to 20 minutes and shows the time left from the real progress. |
+| **OrcaSlicer plugin** | Use plugin 1.8.3 with this version for *Sync from box*. |
 
-**Also**
+All new messages are translated into the other 11 languages.
 
-- Updates that change WarRig's Klipper parts restart Klipper by themselves when the printer is idle and cool.
-- The saved log holds a short connection history (command names only).
-- All new messages are translated into the other 11 languages.
-
-<p align="center"><img src="docs/images/screens2/09_toolbox_tools.png" width="49%"> <img src="docs/images/screens2/32_files.png" width="49%"></p>
-<p align="center"><img src="docs/images/screens2/31_print_done.png" width="49%"> <img src="docs/images/screens2/35_system.png" width="49%"></p>
+<p align="center"><img src="docs/images/screens2/09_toolbox_tools.png" width="49%"> <img src="docs/images/screens2/13_tuning.png" width="49%"></p>
 
 ---
 
@@ -150,8 +123,9 @@ temperature, so measure at the temperature you print at.
 chamber and Z offset – each one tap away – and Stop, Pause, Skip object, Speed and Fans.
 **When idle:** nozzle, bed and chamber, what is loaded, Z offset, the light, Preheat and Cool down – and after a
 print, its summary (time against the estimate, filament used, what the spool has left) with *Print again*.
-The top bar shows what the printer is doing (heating, filament swap, bed cooling, heat soak, offline, a running
-job) instead of pop-ups, one thing at a time, and the Wi-Fi signal at the right.
+The top bar shows the printer's state as a small chip (Ready, Heating, Printing 42% – not on Home while printing,
+where the print card says it), messages instead of pop-ups (filament swap, bed cooling, heat soak, offline, a running
+job), the Wi-Fi signal and *STOP* while a print runs.
 
 ### Files, history and print start
 
@@ -170,8 +144,8 @@ the print stopped.
 
 <img src="docs/images/screens2/03_filament.png" width="49%"> <img src="docs/images/screens2/04_filament_box.png" width="49%">
 
-The four box slots and the external spool, what is loaded and what is in the head. Load, unload and eject; box
-humidity and temperature; drying in the box (spools can turn while drying) or on the bed; dry while printing.
+The four box slots and the external spool as colour cards – material, grams and a level line for what is left – and
+what is in the head. Load, unload and eject; box humidity and temperature; drying in the box (spools can turn while drying) or on the bed; dry while printing.
 
 <img src="docs/images/screens2/33_edit_slot.png" width="49%"> <img src="docs/images/screens2/05_materials.png" width="49%">
 
@@ -186,10 +160,10 @@ the same slot starts without unloading, reloading or flushing. Off is stock: bac
 <img src="docs/images/screens2/06_control.png" width="49%"> <img src="docs/images/screens2/07_air_system.png" width="49%">
 <img src="docs/images/screens2/06b_motion.png" width="49%"> <img src="docs/images/screens2/08_temperature.png" width="49%">
 
-Every tile shows its live value. The air system works like stock (Auto, Cooling, Heating, Off) with a slider and
+Every card shows its live value with a second line – the target temperature, the speed's name, homed or not. The air system works like stock (Auto, Cooling, Heating, Off) with a slider and
 live rpm for the part, side, circulation and exhaust fans, the board fan, the polar cooler and the chamber heater.
 Motion moves the head and bed, homes, lowers the bed and switches the motors off; its *Extruder* tab feeds filament
-by hand once the nozzle is hot. Temperatures have a live graph and material presets.
+by hand once the nozzle is hot. Temperatures have a live graph of the last minute (targets dashed) and material presets.
 
 ### Toolbox
 
@@ -287,7 +261,8 @@ The fan never stops. *Stock* puts the original setting back exactly.
 | **Display & sound** | Brightness, theme colour, icon colour, screen sleep and sleep screen, screen lock PIN, night mode, touch check, printer sounds |
 | **Language** | 12 languages |
 | **Printer** | Name, nozzle size and type, time zone |
-| **Updates** | Check for updates, install, roll back, re-install the print macros, board firmware |
+| **Updates** | WarRig's state with *Check now* or *Install*, print macros, stock firmware, board firmware, auto check, update from USB, roll back |
+| **Clean up** | Old logs, test logs and old config backups with their sizes; the newest stay; optional auto clean |
 | **Backups** | Settings backups on the printer and on a USB stick (with USB stick format) |
 | **System** | Restart Klipper or Moonraker, logs and printer report, power, reset, live CPU / RAM / storage / CPU temperature, printer status |
 
@@ -322,7 +297,7 @@ wrong (versions, settings and the last errors, no passwords), on the printer and
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.94.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.4.14.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`, in the zip).
@@ -535,14 +510,25 @@ the Fluidd box panel fix by Jonathall ([qidi-q2-fluidd-box-fix](https://github.c
 and optional [Tailscale](https://tailscale.com) and [ntfy](https://ntfy.sh). See the
 [third-party notices](THIRD_PARTY_NOTICES.md).
 
+**Contributors:** Claude (Anthropic).
+
 WarRig is free. If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/warrigdev) – optional, and
 bug reports and ideas are just as welcome.
 
 ## License
 
-Copyright (c) 2026 RuntimeRangerVS. Licensed under the [GNU General Public License, version 3](LICENSE)
-(`GPL-3.0-only`). If you redistribute a WarRig binary, provide the corresponding source for that exact build,
-including the scripts needed to build and install it.
+Copyright (c) 2026 RuntimeRangerVS. From V1.4.14 WarRig has two licences ([LICENSE.md](LICENSE.md)):
+
+- **WarRig's own program** – the touchscreen program, WarRig Control, the name, logo, icons and pictures – is
+  **all rights reserved**. You may install it on your own printers and share the unchanged release zip free of
+  charge; copying or changing its code, publishing changed versions or selling it needs written permission.
+- **The parts based on other people's GPL-3.0 work** – the print macros, the Klipper changes and modules (including
+  phase correction), the Moonraker component, the toolhead fix and the Fluidd fix – stay under the
+  [GNU General Public License, version 3](LICENSE). Their source is in every release zip.
+
+Versions released before V1.4.14 were published under `GPL-3.0-only`, and that stays true for those copies.
+LVGL, the fonts and the other parts made by others keep their own licences – see the
+[third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Disclaimer
 
