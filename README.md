@@ -529,11 +529,11 @@ No. Update checks, Tailscale and ntfy are optional.
 [Noto Sans](https://fonts.google.com/noto) (SIL OFL) for Russian, Chinese, Japanese and Korean,
 [Klipper](https://www.klipper3d.org) and [Moonraker](https://github.com/Arksine/moonraker) already on the printer,
 phase correction based on [klipper-phase-correction](https://github.com/tetsu97/klipper-phase-correction),
+toolhead board tools for the accelerometer fix from [Valve Oil](https://github.com/thelegendtubaguy/Valve-Oil)
+by thelegendtubaguy (with changes by WarRig),
 the Fluidd box panel fix by Jonathall ([qidi-q2-fluidd-box-fix](https://github.com/Jonathall/qidi-q2-fluidd-box-fix)),
 and optional [Tailscale](https://tailscale.com) and [ntfy](https://ntfy.sh). See the
 [third-party notices](THIRD_PARTY_NOTICES.md).
-
-**Contributors:** Claude (Anthropic).
 
 WarRig is free. If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/warrigdev) – optional, and
 bug reports and ideas are just as welcome.

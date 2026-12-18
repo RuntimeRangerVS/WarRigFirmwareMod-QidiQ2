@@ -65,10 +65,11 @@ in `kpatch.py` are under GPLv3 like the rest of WarRig. A copy of each original 
 ## Toolhead accelerometer fix
 
 `thr/scripts/flash_thr_firmware.py`, `thr/scripts/thr_bootloaders.py` and
-`thr/firmware/max4-thr-lis2dw-fifo-v1.json` are unchanged copies from
-[Qidi-Max-4-Optimized](https://github.com/thelegendtubaguy/Qidi-Max-4-Optimized) at commit
+`thr/firmware/max4-thr-lis2dw-fifo-v1.json` come from
+[Valve Oil](https://github.com/thelegendtubaguy/Valve-Oil) (formerly Qidi-Max-4-Optimized) by thelegendtubaguy, at commit
 `ffb302997910b0a02ac8a18b6e23274109d208f2`, licensed under GPLv3 (`thr/LICENSE`). They read, write and check the
-toolhead board's firmware. The fix itself is Klipper commit
+toolhead board's firmware. `thr_bootloaders.py` and the `.json` file are unchanged. `flash_thr_firmware.py` was changed
+by WarRig in December 2026: it reads the board in batches, which is faster, and reports its progress. The fix itself is Klipper commit
 [6269dda](https://github.com/Klipper3d/klipper/commit/6269dda56bb7c08263153b18715d08e2d964bcab) (GPLv3), applied to
 the stock toolhead firmware read off the printer's own toolhead by `thr/thr_patch.py`; the Q2 procedure follows
 [qidi-q2-accelerometer-fix](https://github.com/rayaanatif/qidi-q2-accelerometer-fix) (GPLv3). No QIDI firmware is
