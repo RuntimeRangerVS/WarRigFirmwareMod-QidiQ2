@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.4.14-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.4.15-ff9a3c">
   <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.6.0-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/licence-see%20LICENSE.md-555">
@@ -18,7 +18,7 @@
 
 ## Contents
 
-[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1414) · [The pages](#the-pages) ·
+[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1415) · [The pages](#the-pages) ·
 [Install](#install) · [WarRig Control](#warrig-control) · [Compatibility](#compatibility) ·
 [Pros and cons](#pros-and-cons) · [Safety](#safety) · [Ecosystem](#the-warrig-ecosystem) · [FAQ](#faq) ·
 [License](#license)
@@ -40,76 +40,19 @@ button puts the printer back to stock.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.4.14
+## What's new in V1.4.15
 
-Everything since V1.3.94. Install the whole update (screen and print macros together) and switch the printer off and
-on afterwards.
-
-**A new look: Graphite**
-
-<p align="center"><img src="docs/images/screens2/01_home_printing.png" width="49%"> <img src="docs/images/screens2/06_control.png" width="49%"></p>
-<p align="center"><img src="docs/images/screens2/19_display_sound.png" width="49%"> <img src="docs/images/screens2/25_network.png" width="49%"></p>
+Fixes for pressure advance and the build plate with OrcaSlicer. Install the whole update (screen and print macros
+together).
 
 | | |
 |---|---|
-| **Calmer pages** | Near-black pages, graphite cards with a thin edge and grey icons. The theme colour is kept for what matters: the page you are on, the main button, switches, sliders, progress and anything that needs you. Icon colour has a new choice, *Grey* (the default). |
-| **State dots** | Cards say how things stand with a coloured dot – green done or OK, amber look at it, grey not run yet: Toolbox, Levelling, Tuning, Settings, Updates and Care. Warnings show as an amber or red edge instead of a coloured fill. |
-| **Top bar** | A small chip at the top right on every page – *Ready*, *Heating the nozzle*, *Printing 42%*, *Paused* – with *STOP* at its end while a print runs. On Home the print card already says it, so the chip stays away there. |
-| **Pages** | Control cards get a second line (the target temperature, the speed's name, *Homed* / *Not homed*). Display & sound and Network are grouped into cards. Home lines up the temperatures from the left. The side bar has new outline icons. |
-| **Job screens** | Cleaning, levelling and tuning jobs show their name in spaced capitals, a state chip and *Stop*; load, unload, clean, extrude and cold pull show a live graph of the nozzle. |
+| **Pressure advance: Keep saves again** | *Keep* now saves the measured K in the measured list. Before, the list was never saved (the console said *Unable to parse … as a literal*), so *Measured PA* at print start had nothing to use. Measure again and press *Keep* after updating. |
+| **Measured PA with OrcaSlicer** | *Measured PA* at print start no longer needs `FILAMENT=` in the slicer's start G-code: when it is not sent (OrcaSlicer's own start G-code), the material is read from the print file. |
+| **Plate Z offset with OrcaSlicer** | Prints sent from OrcaSlicer (`.gcode.3mf`) now always get their plate's Z offset and first-layer bed temperature. OrcaSlicer writes the plate at the end of the G-code, and WarRig only found it in small files, so most prints got no plate offset. The plate is now read from the file's project settings, whatever its size. |
 
-**Updates, rebuilt**
-
-<p align="center"><img src="docs/images/screens2/20_updates.png" width="49%"> <img src="docs/images/screens2/08_temperature.png" width="49%"></p>
-
-| | |
-|---|---|
-| **One state card** | Up to date / update ready, the version and when it was checked, *What's new* for the update, and one button – *Install* or *Check now*. |
-| **The parts** | Print macros, stock firmware (factory updates blocked) and board firmware, then *Auto check*, *Update from USB* and *Roll back*. |
-| **Finishing an update** | After an install the printer checks it is idle and cool, then offers *Restart now* or *Restart later* (Settings > Updates > *Finish update*). An update that changes Klipper's parts finishes with the restart that loads them. |
-| **USB** | *Update from USB* installs a newer WarRig update zip from the root of a USB stick – never just because a stick is put in. |
-
-**Live graphs** – the Temperature page shows the last minute as soon as it opens, in tenths of a degree; the scale
-follows the readings and each heater's target is a dashed line.
-
-**Filament and the box**
-
-<p align="center"><img src="docs/images/screens2/03_filament.png" width="49%"> <img src="docs/images/screens2/33_edit_slot.png" width="49%"></p>
-
-| | |
-|---|---|
-| **Colour cards** | Each slot is a colour card with its material and grams and a level line for what is left; the slot in the head has an outline in the theme colour, and a light runs along the tube while it loads or unloads. |
-| **Shared spool assignments** | On firmware 01.01.03.x with WarRig's Klipper parts installed, the printer holds each slot's material and colour, so the WarRig screen, QIDI Studio's Device page and the WarRig OrcaSlicer plugin see the same thing. With the box hook on, a QIDI Studio material name WarRig does not recognise is refused before the box or the external spool is changed. The slot editor's *Save* saves straight away. |
-| **Material lists** | The list follows the nozzle size set in Settings > Printer (also when a print file changes it). A missing table for that size is never swapped for the 0.4 mm one. |
-| **Drying** | The time left under *Dry* now counts down. |
-
-**Pressure advance (BETA)**
-
-| | |
-|---|---|
-| **Measure** | The Measure card names the filament it will push and its slot; pick another spool from the card (*Load first* asks before anything loads). |
-| **Measured list** | The bin on a row deletes it (it asks first). A new result says which entry it replaces. |
-| **At print start** | Print options > Before print > *Measured PA* (off by default) sets the measured K for the print's material within 10 °C of its temperature. A K set by the file itself still wins. |
-
-**More**
-
-| | |
-|---|---|
-| **Boot screen** | The WarRig wordmark and a start-up checklist – screen, network, Moonraker, Klipper, filament box, print macros – each ticked as it comes up, with about how long is left. |
-| **Sleep screens** | Printing: a ring with the percentage and layer, the file, time left and the temperatures. Paused turns amber. Idle: a big clock and the date. |
-| **Clean up** (Settings) | Old Klipper and Moonraker logs, test logs, old config backups and (if ticked) the previous build, each with its size; the Settings tile says how much can go. Today's and yesterday's logs and the newest 5 backups always stay. *Auto clean* is off unless you switch it on. |
-| **Home** | A stopped print gets its own red card: how long it ran and how far it got, with *Print again*. |
-| **Tweaks** | The board fan sits next to the Fluidd box panel. |
-| **Faster screen** | Pages no longer re-measure their text several times a second, and the Filament page only redraws what moves. |
-| **Installing** | WarRig Control says why a printer is not ready for an install (which heater is still on, what is still warm) instead of "left alone". An install is no longer refused when Klipper has stopped on an error, so a reinstall can repair it. |
-| **Logs to USB** | Only the newest logs are packed – much faster, with progress. |
-| **Klipper fixes left out** | Phase correction, PID, homing and pressure advance now say why they are not available, and Toolbox > Tweaks > *Safe saving* offers to turn the fixes on. |
-| **Toolhead fix** | Says 3 to 20 minutes and shows the time left from the real progress. |
-| **OrcaSlicer plugin** | Use plugin 1.8.3 with this version for *Sync from box*. |
-
-All new messages are translated into the other 11 languages.
-
-<p align="center"><img src="docs/images/screens2/09_toolbox_tools.png" width="49%"> <img src="docs/images/screens2/13_tuning.png" width="49%"></p>
+The print macros are now revision 106. If a printer still has older print macros, the screen offers to re-install
+them.
 
 ---
 
@@ -295,7 +238,7 @@ wrong (versions, settings and the last errors, no passwords), on the printer and
 <summary><b>More screens</b></summary>
 <br>
 
-<img src="docs/images/screens2/24_languages.png" width="49%">
+<img src="docs/images/screens2/19_display_sound.png" width="49%"> <img src="docs/images/screens2/24_languages.png" width="49%">
 </details>
 
 ---
@@ -303,7 +246,7 @@ wrong (versions, settings and the last errors, no passwords), on the printer and
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.4.14.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.4.15.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`, in the zip).
