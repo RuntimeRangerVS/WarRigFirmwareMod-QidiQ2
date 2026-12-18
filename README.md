@@ -180,6 +180,8 @@ by hand once the nozzle is hot. Temperatures have a live graph of the last minut
 
 Tools that could hurt a running print are dimmed with a lock while printing; tapping one says why.
 
+<img src="docs/images/screens2/34_tweaks.png" width="49%"> <img src="docs/images/screens2/36_care_health.png" width="49%">
+
 #### Bed mesh and bed screws
 
 <img src="docs/images/screens2/11_bed_mesh_3d.png" width="49%"> <img src="docs/images/screens2/12_bed_screws.png" width="49%">
@@ -192,6 +194,8 @@ paper test.
 #### Live calibration screens
 
 <img src="docs/images/screens2/42_live_mesh.png" width="49%"> <img src="docs/images/screens2/44_live_shaper.png" width="49%">
+<img src="docs/images/screens2/43_live_ztilt.png" width="49%"> <img src="docs/images/screens2/45_live_pid.png" width="49%">
+<img src="docs/images/screens2/46_live_phase.png" width="49%"> <img src="docs/images/screens2/47_live_homing.png" width="49%">
 
 Bed mesh, Z tilt, input shaper, PID, phase correction and homing each draw their measurements live while they run,
 with one line saying where the printer is up to. Hide keeps them running in the top bar.
@@ -210,7 +214,9 @@ with one line saying where the printer is up to. Hide keeps them running in the 
 - **PID nozzle and PID bed:** tuned at the temperature you print at, with a holding check before and after and the
   old and new values side by side. *Keep new* saves (Klipper restarts), *Discard* changes nothing, *Back to stock*
   returns to the printer's own values.
+<img src="docs/images/screens2/37_pa_measure.png" width="49%"> <img src="docs/images/screens2/38_pa_measuring.png" width="49%">
 <img src="docs/images/screens2/39_pa_result.png" width="49%"> <img src="docs/images/screens2/41_pa_uneven.png" width="49%">
+<img src="docs/images/screens2/40_pa_measured_list.png" width="49%">
 
 - **Pressure advance:** *Measure* uses the nozzle's load cell over the purge chute and shows the result with its
   graph – *Keep* for this material and temperature, *Just now* or *Discard*; the *Measured list* keeps every kept
@@ -324,8 +330,6 @@ After an update that brings new print macros, Klipper restarts once.
 
 ## WarRig Control
 
-<p align="center"><img src="docs/images/pctool.png" alt="WarRig Control" width="90%"></p>
-
 WarRig Control is the Windows program in the WarRig zip. It installs, updates, backs up, tests and removes WarRig
 on one printer or many.
 
@@ -341,8 +345,6 @@ on one printer or many.
 | **Control Centre** | Log review, cloud and LAN state and a camera picture for each printer. |
 
 Everything that changes the printer asks first and only runs while the printer is idle.
-
-<p align="center"><img src="docs/images/pctool_reports.png" alt="WarRig Control – Reports" width="80%"></p>
 
 ---
 
