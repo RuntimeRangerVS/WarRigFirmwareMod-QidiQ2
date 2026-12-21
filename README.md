@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="docs/images/hero.png" alt="WarRig Firmware Mod for the QIDI Q2" width="100%">
+  <img src="docs/images/hero.png" alt="WarRig Firmware Mod for the QIDI Q2 and Q2C" width="100%">
 </p>
 
 <p align="center">
-  <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
-  <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.4.15-ff9a3c">
+  <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2%20%7C%20Q2C-ff7a12">
+  <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.03.02%20%7C%2001.01.03.04-555">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.4.18-ff9a3c">
   <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.6.0-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/licence-see%20LICENSE.md-555">
@@ -18,14 +18,14 @@
 
 ## Contents
 
-[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1415) · [The pages](#the-pages) ·
+[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1418) · [The pages](#the-pages) ·
 [Install](#install) · [WarRig Control](#warrig-control) · [Compatibility](#compatibility) ·
 [Pros and cons](#pros-and-cons) · [Safety](#safety) · [Ecosystem](#the-warrig-ecosystem) · [FAQ](#faq) ·
 [License](#license)
 
 ## What WarRig is
 
-WarRig gives the QIDI Q2 a new touchscreen and its own print macros ("V1"). It runs next to the stock Klipper and
+WarRig gives the QIDI Q2 and Q2C a new touchscreen and its own print macros ("V1"). It runs next to the stock Klipper and
 Moonraker – the stock firmware stays on the printer. A full backup is made before the first install, and one
 button puts the printer back to stock.
 
@@ -40,19 +40,34 @@ button puts the printer back to stock.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.4.15
+## What's new in V1.4.18
 
-Fixes for pressure advance and the build plate with OrcaSlicer. Install the whole update (screen and print macros
-together).
+Mostly fixes, from user reports. Install the whole update (screen and print macros together).
+
+**Fixed**
 
 | | |
 |---|---|
-| **Pressure advance: Keep saves again** | *Keep* now saves the measured K in the measured list. Before, the list was never saved (the console said *Unable to parse … as a literal*), so *Measured PA* at print start had nothing to use. Measure again and press *Keep* after updating. |
-| **Measured PA with OrcaSlicer** | *Measured PA* at print start no longer needs `FILAMENT=` in the slicer's start G-code: when it is not sent (OrcaSlicer's own start G-code), the material is read from the print file. |
-| **Plate Z offset with OrcaSlicer** | Prints sent from OrcaSlicer (`.gcode.3mf`) now always get their plate's Z offset and first-layer bed temperature. OrcaSlicer writes the plate at the end of the G-code, and WarRig only found it in small files, so most prints got no plate offset. The plate is now read from the file's project settings, whatever its size. |
+| **Updates from the screen** | An update could lock Klipper out of WarRig's folder. Phase correction, homing and the rest of WarRig's Klipper part then went missing, or the update stopped with *Verification failed*. This update opens the folder again, and the screen checks it at every start. |
+| **Stuck on "Waiting for printer services"** | The check after an update now says what it is waiting for after 30 seconds, with *Close* and *Retry*. New print macros are put in by themselves. |
+| **"Motion active" on a printer standing still** | An install or update is only held back when something really moves, and it says what. |
+| **Slow or frozen screen in Russian, Chinese, Japanese and Korean** | The screen logged an error for every letter from its second font, on every redraw. It no longer does. |
+| **Slow connections** | Update downloads carry on after a dropped connection, and are not stopped while data still comes in. |
+| **Printing blocked after Roll back** | A leftover update record could keep prints locked. It is now removed. |
 
-The print macros are now revision 106. If a printer still has older print macros, the screen offers to re-install
-them.
+**New**
+
+| | |
+|---|---|
+| **QIDI Q2C** | WarRig can be installed on the Q2C with stock firmware 01.01.03.04. Chamber heating and Chamber Z are hidden there, as the Q2C has no chamber heater. Use WarRig Control for the first install. |
+| **Board not found** | Says when the printer's whole internal USB is missing (main board, camera and stick), and offers *Restart* once the board is back. *Save logs* says the same instead of blaming the stick. |
+| **Save logs** | One at a time, with its progress, from the update card too. |
+| **Spools** | The small spool pictures on Home, Files and Pressure advance match the colour cards on the Filament page. |
+
+**Changed:** WarRig now supports the two newest stock versions only: 01.01.03.02 and 01.01.03.04 (Q2C: 01.01.03.04).
+On older stock firmware, update the printer first.
+
+**If the update card is stuck on your screen now,** install this version with WarRig Control.
 
 ---
 
@@ -245,8 +260,8 @@ wrong (versions, settings and the last errors, no passwords), on the printer and
 
 ## Install
 
-You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.4.15.zip** from the
+You need a QIDI Q2 or Q2C on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.4.18.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`, in the zip).
@@ -293,16 +308,17 @@ Everything that changes the printer asks first and only runs while the printer i
 
 ## Compatibility
 
-| Stock firmware | Status |
-|---|---|
-| 01.01.03.04, 01.01.03.02 | tested on a printer |
-| 01.01.03.01, 01.01.02.01 – 01.01.02.04 | checked against its configuration |
-| newer than 01.01.03.04 | the installer stops and changes nothing |
-| 01.01.01.xx | not supported |
+| Printer | Stock firmware | Status |
+|---|---|---|
+| Q2 | 01.01.03.04, 01.01.03.02 | tested on a printer |
+| Q2C | 01.01.03.04 | checked against its firmware, not yet confirmed on a printer |
+| both | any other version | install and update stop and change nothing |
+
+Going back to stock and removing WarRig work on any version.
 
 The installer reads the firmware version first and fits the print macros to that firmware's box commands. The
-toolhead accelerometer fix runs on toolhead firmware 02.02.01.08, which every stock firmware from 01.01.02.01 to
-01.01.03.04 puts on the toolhead.
+toolhead accelerometer fix runs on toolhead firmware 02.02.01.08, which both supported stock versions put
+on the toolhead.
 
 ---
 
