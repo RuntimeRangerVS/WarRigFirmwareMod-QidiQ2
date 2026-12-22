@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2%20%7C%20Q2C-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.03.02%20%7C%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.5.6-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.5.8-ff9a3c">
   <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.8-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/licence-see%20LICENSE.md-555">
@@ -31,10 +31,10 @@ a full backup is made before the first install, and one button puts everything b
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-[What's new](#whats-new-in-v156) · [Compatibility](#compatibility) · [Install](#install) · [Virus warning](#virus-warning-on-the-download) · [Features](#features) ·
+[What's new](#whats-new-in-v158) · [Compatibility](#compatibility) · [Install](#install) · [Virus warning](#virus-warning-on-the-download) · [Features](#features) ·
 [Good to know](#good-to-know) · [FAQ](#faq) · [License](#license)
 
-## What's new in V1.5.6
+## What's new in V1.5.8
 
 Everything since V1.4.20. After updating, also install the new print macros when the screen offers them.
 
@@ -42,7 +42,8 @@ Everything since V1.4.20. After updating, also install the new print macros when
 - **Studio 3D**, a new look with 3D pictures on every page, day and night. It is now the default.
 - **Prefer the old look?** Classic is still there: *Settings > Display > Screen style > Classic*. It switches at once.
 - **Z offset per material**, next to the one per plate (Z offset > Plate offsets > Materials).
-- **Sleep screen:** your print fills with colour as it goes on. When idle, a full-width clock.
+- **Printing page:** a big picture of your print that fills with colour as it goes on, on the sleep screen too.
+- **Fan page:** tap a fan for its speed, rpm, a slider and quick keys. **Idle:** a full-width clock.
 - **Job pages:** loading, homing, cleaning and tests show their steps and close by themselves when done.
 - **WarRig Control 2.8:** finds your printer, shows the one next step and has a *Get help* page.
 
@@ -52,6 +53,7 @@ Everything since V1.4.20. After updating, also install the new print macros when
 - Start print waits until the slot you picked is saved, so it can't start from an older one.
 - Full factory reset no longer deletes print history and print hours.
 - Search finds every print file, not only the newest 80. The 3D bed mesh is drawn clean and turns the right way.
+- Texts and buttons that were cut off, too small or hard to read on several pages.
 - Removing WarRig after a newer stock update could put older Klipper files back.
 
 ## Compatibility
@@ -68,7 +70,7 @@ removing WarRig work on any version.
 
 You need a Windows 10 or 11 PC on the same network, and the printer idle with the screen set to never sleep.
 
-1. Download **WarRig_V1.5.6.zip** from [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases),
+1. Download **WarRig_V1.5.8.zip** from [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases),
    unzip it and open **WarRig Control** (`WarRigControl.exe`). Nothing to install.
 2. Pick your printer on Home, or type its IP address (on the printer: Settings > Network). Your login is saved
    encrypted for your Windows account – still, **keep `WarRig_Printer.ini` private.**
@@ -84,15 +86,15 @@ You need a Windows 10 or 11 PC on the same network, and the printer idle with th
 ### Virus warning on the download?
 
 WarRig Control is a small Windows program that is **not signed** (a certificate costs money), and few people have run it
-yet. Browsers and virus scanners often warn about such files, so this is most likely a false positive. V1.5.6 was checked
-on [VirusTotal](https://www.virustotal.com/gui/file/b24902fc2f6bd0323ec7bb6a5ae0e9336f4a081915b036a576e5256179f8df62):
-1 of 65 scanners flagged it, with a general "unusual file" label and no named virus.
+yet. Browsers and virus scanners often warn about such files, so this is most likely a false positive. V1.5.8 was checked
+on [VirusTotal](https://www.virustotal.com/gui/file/e9324c422ba1e97b1b4eee914cb6796bee9e898dd8efa81683f3642668c46c8e):
+1 of 66 scanners (Malwarebytes) flagged it, with a general "unusual file" label and no named virus.
 
 Only download from the Releases page, and check that the file is the same one:
 
 ```
-certutil -hashfile WarRig_V1.5.6.zip SHA256
-b24902fc2f6bd0323ec7bb6a5ae0e9336f4a081915b036a576e5256179f8df62
+certutil -hashfile WarRig_V1.5.8.zip SHA256
+e9324c422ba1e97b1b4eee914cb6796bee9e898dd8efa81683f3642668c46c8e
 ```
 
 If yours is different, don't open it and tell us in an [issue](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/issues).
