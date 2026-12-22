@@ -19,12 +19,15 @@
 WarRig gives the QIDI Q2 and Q2C a new touchscreen and its own print macros. The stock firmware stays on the printer,
 a full backup is made before the first install, and one button puts everything back to stock.
 
-- **Two looks.** Studio 3D (day or night) or Classic, switched in Settings > Display.
+- **Two looks.** The new Studio 3D (day or night), or the Classic look from before. Switch any time in
+  *Settings > Display > Screen style*; your settings stay the same.
 - **Off by default.** Anything that changes how a print runs is off until you switch it on.
 - **Made for the filament box.** Loading, drying, spool weight and the external spool, all on the screen.
 - **More calibration.** Input shaper, phase correction, homing, PID, bed screws and pressure advance, with live graphs.
 - **12 languages:** English, Deutsch, Français, Español, Italiano, Português, Nederlands, Polski, Русский, 中文,
   日本語, 한국어.
+
+<p align="center"><img src="docs/images/looks.png" alt="Studio 3D by day, Studio 3D by night and the Classic look" width="100%"></p>
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
@@ -36,8 +39,8 @@ a full backup is made before the first install, and one button puts everything b
 Everything since V1.4.20. After updating, also install the new print macros when the screen offers them.
 
 **New**
-- **Studio 3D**, a new look with 3D pictures on every page, day and night. It is now the default; Classic is still there
-  in Settings > Display > Screen style.
+- **Studio 3D**, a new look with 3D pictures on every page, day and night. It is now the default.
+- **Prefer the old look?** Classic is still there: *Settings > Display > Screen style > Classic*. It switches at once.
 - **Z offset per material**, next to the one per plate (Z offset > Plate offsets > Materials).
 - **Sleep screen:** your print fills with colour as it goes on. When idle, a full-width clock.
 - **Job pages:** loading, homing, cleaning and tests show their steps and close by themselves when done.
