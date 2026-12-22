@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2%20%7C%20Q2C-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.03.02%20%7C%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.4.18-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.4.20-ff9a3c">
   <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.6.0-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/licence-see%20LICENSE.md-555">
@@ -18,7 +18,7 @@
 
 ## Contents
 
-[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1418) · [The pages](#the-pages) ·
+[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1420) · [The pages](#the-pages) ·
 [Install](#install) · [WarRig Control](#warrig-control) · [Compatibility](#compatibility) ·
 [Pros and cons](#pros-and-cons) · [Safety](#safety) · [Ecosystem](#the-warrig-ecosystem) · [FAQ](#faq) ·
 [License](#license)
@@ -40,34 +40,34 @@ button puts the printer back to stock.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.4.18
+## What's new in V1.4.20
 
-Mostly fixes, from user reports. Install the whole update (screen and print macros together).
+Everything since V1.4.18. Install the whole update (screen and print macros together).
 
-**Fixed**
-
-| | |
-|---|---|
-| **Updates from the screen** | An update could lock Klipper out of WarRig's folder. Phase correction, homing and the rest of WarRig's Klipper part then went missing, or the update stopped with *Verification failed*. This update opens the folder again, and the screen checks it at every start. |
-| **Stuck on "Waiting for printer services"** | The check after an update now says what it is waiting for after 30 seconds, with *Close* and *Retry*. New print macros are put in by themselves. |
-| **"Motion active" on a printer standing still** | An install or update is only held back when something really moves, and it says what. |
-| **Slow or frozen screen in Russian, Chinese, Japanese and Korean** | The screen logged an error for every letter from its second font, on every redraw. It no longer does. |
-| **Slow connections** | Update downloads carry on after a dropped connection, and are not stopped while data still comes in. |
-| **Printing blocked after Roll back** | A leftover update record could keep prints locked. It is now removed. |
+<img src="docs/images/screens2/48_new_box.png" width="49%"> <img src="docs/images/screens2/49_box_missing.png" width="49%">
 
 **New**
 
 | | |
 |---|---|
-| **QIDI Q2C** | WarRig can be installed on the Q2C with stock firmware 01.01.03.04. Chamber heating and Chamber Z are hidden there, as the Q2C has no chamber heater. Use WarRig Control for the first install. |
-| **Board not found** | Says when the printer's whole internal USB is missing (main board, camera and stick), and offers *Restart* once the board is back. *Save logs* says the same instead of blaming the stick. |
-| **Save logs** | One at a time, with its progress, from the update card too. |
-| **Spools** | The small spool pictures on Home, Files and Pressure advance match the colour cards on the Filament page. |
+| **New filament box** | Plug a box in and the screen offers to set it up, on the Q2 and Q2C. Before, only the stock screen could do that. Your settings are saved first, and go back by themselves if Klipper does not start with the box. |
+| **Box unplugged** | A printer switched on without its box cannot start Klipper. The screen now says so and offers *Use without box* (prints from the external spool) or *Check again*. |
 
-**Changed:** WarRig now supports the two newest stock versions only: 01.01.03.02 and 01.01.03.04 (Q2C: 01.01.03.04).
-On older stock firmware, update the printer first.
+Neither asks while printing, and nothing changes until you press a button.
 
-**If the update card is stuck on your screen now,** install this version with WarRig Control.
+**Fixed**
+
+| | |
+|---|---|
+| **Stuck after a restart** | When the main board had dropped off for a moment, one restart was not enough. After you press *Restart*, the screen now sends the second one by itself. |
+| **"Restart Klipper" running for ever** | The message in the top bar now ends, and says when Klipper stopped with an error. |
+| **Klipper not ready** | The screen shows Klipper's own message, also when the printer's status cannot be read. |
+| **Print macros "not installed"** | No longer shown just because Klipper is stopped. |
+| **Wrong slot used** | The slot you pick on the Start print page is now used for files that print with filament 5 or higher. |
+| **Printer report** | Lists why Klipper did not start. |
+
+**Good to know:** two or more boxes, or a box with other box firmware than QIDI's 02.03.01.13, still need the stock
+screen once for their first set-up. The screen says so when it finds one.
 
 ---
 
@@ -104,6 +104,9 @@ the print stopped.
 
 The four box slots and the external spool as colour cards – material, grams and a level line for what is left – and
 what is in the head. Load, unload and eject; box humidity and temperature; drying in the box (spools can turn while drying) or on the bed; dry while printing.
+
+A box plugged in for the first time is set up from the screen: it asks first, saves your settings, restarts Klipper and
+checks that the box answers.
 
 <img src="docs/images/screens2/33_edit_slot.png" width="49%"> <img src="docs/images/screens2/05_materials.png" width="49%">
 
@@ -261,7 +264,7 @@ wrong (versions, settings and the last errors, no passwords), on the printer and
 ## Install
 
 You need a QIDI Q2 or Q2C on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.4.18.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.4.20.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`, in the zip).
@@ -357,7 +360,7 @@ on the toolhead.
 - **One screen program at a time:** KlipperScreen, HelixScreen and similar are switched off while WarRig is the
   screen (you are asked first; *Remove* switches them back on).
 - **Small screen** (480 × 272), and translations may have rough spots.
-- **QIDI Q2 only.**
+- **QIDI Q2 and Q2C only.**
 </details>
 
 ---
