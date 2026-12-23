@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2%20%7C%20Q2C-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.03.02%20%7C%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.5.8-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.5.13-ff9a3c">
   <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.8-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/licence-see%20LICENSE.md-555">
@@ -19,42 +19,42 @@
 WarRig gives the QIDI Q2 and Q2C a new touchscreen and its own print macros. The stock firmware stays on the printer,
 a full backup is made before the first install, and one button puts everything back to stock.
 
-- **Two looks.** The new Studio 3D (day or night), or the Classic look from before. Switch any time in
-  *Settings > Display > Screen style*; your settings stay the same.
+- **Two looks.** Classic, the original WarRig look and the default, or Studio 3D by day or night. Switch any time in
+  *Settings > Display & sound > Screen style*.
 - **Off by default.** Anything that changes how a print runs is off until you switch it on.
 - **Made for the filament box.** Loading, drying, spool weight and the external spool, all on the screen.
 - **More calibration.** Input shaper, phase correction, homing, PID, bed screws and pressure advance, with live graphs.
 - **12 languages:** English, Deutsch, Français, Español, Italiano, Português, Nederlands, Polski, Русский, 中文,
   日本語, 한국어.
 
-<p align="center"><img src="docs/images/looks.png" alt="Studio 3D by day, Studio 3D by night and the Classic look" width="100%"></p>
+<p align="center"><img src="docs/images/looks.png" alt="The Classic look, Studio 3D by day and Studio 3D by night" width="100%"></p>
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-[What's new](#whats-new-in-v158) · [Compatibility](#compatibility) · [Install](#install) · [Virus warning](#virus-warning-on-the-download) · [Features](#features) ·
+[What's new](#whats-new-in-v1513) · [Compatibility](#compatibility) · [Install](#install) · [Virus warning](#virus-warning-on-the-download) · [Features](#features) ·
 [Good to know](#good-to-know) · [FAQ](#faq) · [License](#license)
 
-## What's new in V1.5.8
+## What's new in V1.5.13
 
-Everything since V1.4.20. After updating, also install the new print macros when the screen offers them.
+Everything since V1.5.8. Install the complete update: the print macros changed too.
 
-**New**
-- **Studio 3D**, a new look with 3D pictures on every page, day and night. It is now the default.
-- **Prefer the old look?** Classic is still there: *Settings > Display > Screen style > Classic*. It switches at once.
-- **Z offset per material**, next to the one per plate (Z offset > Plate offsets > Materials).
-- **Printing page:** a big picture of your print that fills with colour as it goes on, on the sleep screen too.
-- **Fan page:** tap a fan for its speed, rpm, a slider and quick keys. **Idle:** a full-width clock.
-- **Job pages:** loading, homing, cleaning and tests show their steps and close by themselves when done.
-- **WarRig Control 2.8:** finds your printer, shows the one next step and has a *Get help* page.
+> [!IMPORTANT]
+> **Using Quick start?** In older versions a print started within an hour of the last one could scratch the plate.
+> Update before your next print, or set *Print options > Start mode* to **Stock** until you do.
 
 **Fixed**
-- Q2C: the screen crashed on the Home page and went back to the stock screen.
-- "Klipper not ready" / "Printer status restored" over and over on a printer that is slow to answer.
-- Start print waits until the slot you picked is saved, so it can't start from an older one.
-- Full factory reset no longer deletes print history and print hours.
-- Search finds every print file, not only the newest 80. The 3D bed mesh is drawn clean and turns the right way.
-- Texts and buttons that were cut off, too small or hard to read on several pages.
-- Removing WarRig after a newer stock update could put older Klipper files back.
+- Quick start measures the bed height again instead of using the one from the last print.
+- The bed no longer runs down to its bottom stop after a print, and Z tilt always travels 5 mm above the bed.
+- Prints from OrcaSlicer could use another slot than the one picked. PETG and PETG-CF no longer count as the same material.
+- Edit slot asks for the material first when a spool has none set, instead of failing without a word.
+- The exhaust and heater fans had each other's names. Heating mode now keeps the chamber warm.
+- "No reply yet" at every start, reports that were cut short, and a Moonraker warning after restoring a backup.
+- Studio 3D: overlapping text on the calibration page.
+
+**New and changed**
+- **Classic is the default look again.** Studio 3D is still there, and a look you picked yourself stays.
+- **Menu button** on the Studio 3D printing page: open any page while printing; *Back to print* returns.
+- The screen says why a print won't start while an update is not finished, and what to do about "Board not found".
 
 ## Compatibility
 
@@ -70,7 +70,7 @@ removing WarRig work on any version.
 
 You need a Windows 10 or 11 PC on the same network, and the printer idle with the screen set to never sleep.
 
-1. Download **WarRig_V1.5.8.zip** from [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases),
+1. Download **WarRig_V1.5.13.zip** from [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases),
    unzip it and open **WarRig Control** (`WarRigControl.exe`). Nothing to install.
 2. Pick your printer on Home, or type its IP address (on the printer: Settings > Network). Your login is saved
    encrypted for your Windows account – still, **keep `WarRig_Printer.ini` private.**
@@ -86,15 +86,13 @@ You need a Windows 10 or 11 PC on the same network, and the printer idle with th
 ### Virus warning on the download?
 
 WarRig Control is a small Windows program that is **not signed** (a certificate costs money), and few people have run it
-yet. Browsers and virus scanners often warn about such files, so this is most likely a false positive. V1.5.8 was checked
-on [VirusTotal](https://www.virustotal.com/gui/file/e9324c422ba1e97b1b4eee914cb6796bee9e898dd8efa81683f3642668c46c8e):
-1 of 66 scanners (Malwarebytes) flagged it, with a general "unusual file" label and no named virus.
+yet, so browsers and virus scanners may warn about it.
 
 Only download from the Releases page, and check that the file is the same one:
 
 ```
-certutil -hashfile WarRig_V1.5.8.zip SHA256
-e9324c422ba1e97b1b4eee914cb6796bee9e898dd8efa81683f3642668c46c8e
+certutil -hashfile WarRig_V1.5.13.zip SHA256
+da4bec2a8bc65631e3ab604693a4e5c9ef059621d100535a8cc20ab4277e2b9a
 ```
 
 If yours is different, don't open it and tell us in an [issue](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/issues).
