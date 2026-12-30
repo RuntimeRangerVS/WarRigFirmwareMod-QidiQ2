@@ -5,8 +5,8 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2%20%7C%20Q2C-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.03.02%20%7C%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.5.15-ff9a3c">
-  <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.8-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.5.16-ff9a3c">
+  <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.8.1-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/licence-see%20LICENSE.md-555">
   <a href="https://buymeacoffee.com/warrigdev"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20WarRig-ffdd00?logo=buymeacoffee&logoColor=black"></a>
@@ -31,34 +31,31 @@ a full backup is made before the first install, and one button puts everything b
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-[What's new](#whats-new-in-v1515) · [Compatibility](#compatibility) · [Install](#install) · [Virus warning](#virus-warning-on-the-download) · [Features](#features) ·
+[What's new](#whats-new-in-v1516) · [Compatibility](#compatibility) · [Install](#install) · [Virus warning](#virus-warning-on-the-download) · [Features](#features) ·
 [Good to know](#good-to-know) · [FAQ](#faq) · [License](#license)
 
-## What's new in V1.5.15
+## What's new in V1.5.16
 
-Everything since V1.5.13. Install the complete update: the print macros changed too.
+Everything since V1.5.15. Install the complete update: the print macros changed too.
 
 > [!IMPORTANT]
 > **Still on V1.5.12 or older with Quick start?** A print started within an hour of the last one can scratch the plate.
 > Update before your next print, or set *Print options > Start mode* to **Stock** until you do.
 
-**New**
-- **Pressure advance before a print** (beta), in *Print options*:
-  - **From the slicer** – as before, and the default.
-  - **Saved** – WarRig uses your saved value for that filament and ignores the one in the file.
-  - **Measure before print** – measures while the print starts, saves the value and prints with it. For new filament
-    only, or every print. *Skip* carries on without it, and so does a measurement that fails.
-- After a measurement the screen says if anything has to change in your slicer, and where.
-- The measured list shows the nozzle size; a value from another nozzle is not used.
-
-TPU and 0.2 mm nozzles are not measured. If *Measured PA* was on before, it is now *Saved*.
-
 **Fixed**
-- Clean nozzle, the Z offset paper test and the bed screws measure the bed height first, so the nozzle can't go too low
-  after the bed was moved.
-- Homing only X and Y no longer counts as knowing the bed height.
-- The Move page stops the bed 5 mm above its bottom stop.
-- Classic: the fan, the start-up arrows and the unload light moved the wrong way or not at all.
+- Drying on the bed: the bed goes to the bottom first and stays low, so spools no longer get pushed into the X rail.
+- Drying: a chamber that stops a few degrees short of its target no longer makes Klipper shut down. A heater that
+  doesn't heat is still stopped.
+- The exhaust fan no longer keeps running after a print. *Clean air* still works.
+- A print file no longer changes the nozzle size you set. The screen asks first if the file is for another nozzle.
+- Deleting a measured pressure advance only removes the one for that nozzle size.
+- WarRig Control: a full backup carries on when the connection to the printer drops.
+- Removing WarRig and putting back the calibration also work when Klipper already had an error.
+- Putting back the stock update files no longer stops with "sudo: a password is required".
+
+**Changed**
+- The WarRig Control report says when the printer sees no USB devices at all, keeps the USB messages from before the
+  last restart, and shows how worn the printer's storage is.
 
 ## Compatibility
 
@@ -74,7 +71,7 @@ removing WarRig work on any version.
 
 You need a Windows 10 or 11 PC on the same network, and the printer idle with the screen set to never sleep.
 
-1. Download **WarRig_V1.5.15.zip** from [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases),
+1. Download **WarRig_V1.5.16.zip** from [Releases](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/releases),
    unzip it and open **WarRig Control** (`WarRigControl.exe`). Nothing to install.
 2. Pick your printer on Home, or type its IP address (on the printer: Settings > Network). Your login is saved
    encrypted for your Windows account – still, **keep `WarRig_Printer.ini` private.**
@@ -95,8 +92,8 @@ yet, so browsers and virus scanners may warn about it.
 Only download from the Releases page, and check that the file is the same one:
 
 ```
-certutil -hashfile WarRig_V1.5.15.zip SHA256
-5302d66cbe5f1b5f149edd29a78f4da2db28d2de2f4b031be5950279efb74dc5
+certutil -hashfile WarRig_V1.5.16.zip SHA256
+bc45211522b819e4aa23abb51c822fab9cc6521305cc40a31053cc6d9e7da852
 ```
 
 If yours is different, don't open it and tell us in an [issue](https://github.com/RuntimeRangerVS/WarRigFirmwareMod-QidiQ2/issues).
